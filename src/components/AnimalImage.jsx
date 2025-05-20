@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 
-function AnlmalImage(src, name, alt) {
+function AnlmalImage({ src, name, alt }) {
   return (
     <ImageWrapper>
       <AnimalImage src={src} alt={alt} />
@@ -15,17 +15,20 @@ export default AnlmalImage;
 const ImageWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  justify-content;center;
-  align-items:center;
+  justify-content: center;
+  align-items: center;
 `;
 
 const AnimalImage = styled.img`
+  height: 100%;
   max-width: 100%;
   max-height: 100%;
+  display: grid;
 `;
 
 const AnimalName = styled.p`
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 200;
   text-align: center;
+  color: #f7f1e3;
 `;

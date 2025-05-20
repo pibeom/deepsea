@@ -1,6 +1,10 @@
 import viteLogo from '/vite.svg';
 import styled from 'styled-components';
 import WaveCanvas from './components/WaveCanvas';
+import AnimalImage from './components/AnimalImage';
+import BubblesLayer from './components/BubblesLayer';
+
+import { oceanItems } from './components/oceanItems';
 // import './App.css';
 
 function App() {
@@ -15,6 +19,20 @@ function App() {
       </TitleWapper>
       <OceanContainer>
         <WaveCanvas />
+        <Ocean>
+          <BubblesLayer />
+          {oceanItems.map((item, index) => (
+            <GridItem
+              key={index}
+              colStart={item.colStart}
+              rowStart={item.rowStart}
+              colSpan={item.colSpan}
+              rowSpan={item.rowSpan}
+            >
+              <AnimalImage src={item.src} name={item.name} alt={item.alt} />
+            </GridItem>
+          ))}
+        </Ocean>
       </OceanContainer>
     </SeaContainer>
   );
@@ -25,9 +43,10 @@ export default App;
 const SeaContainer = styled.div`
   background: linear-gradient(to top, rgb(247, 235, 195), skyblue);
   width: 100vw;
-  // position: relative;
+  height: 952px;
+  position: relative;
   z-index: 999;
-  overflow-x: hidden;
+  // overflow-x: hidden;
 `;
 
 const TitleWapper = styled.div`
@@ -37,8 +56,8 @@ const TitleWapper = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  // position: relative;
-  // z-index: 999;
+  position: relative;
+  z-index: 999;
 `;
 
 const Logo = styled.a`
@@ -59,15 +78,36 @@ const Describe = styled.p`
   color: #4d4d80;
   font-size: 26px;
   margin-top: 15px;
+  margin-bottom: 50px;
   text-align: center;
 `;
 
 const OceanContainer = styled.div`
   position: relative;
-  top: -160px;
+  top: -300px;
   width: 100%;
-  height: 100%;
-  // background: linear-gradient(to top, #015871, #ade6e0);
+  height: 952px;
+  // background: linear-gradient(to top, rgb(18, 93, 114), rgb(7, 228, 206));
 `;
 
-// const Ocean
+const Ocean = styled.div`
+  display: grid;
+  padding: 0 15px;
+  background: linear-gradient(to top, black, #027eaa);
+  grid-template-rows: repeat(300, 50px);
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0px;
+  justify-items: center;
+  align-items: center;
+  position: relative;
+  // overflow: hidden;
+`;
+
+const GridItem = styled.div`
+  grid-column: ${(props) => `${props.colStart} / span ${props.colSpan}`};
+  grid-row: ${(props) => `${props.rowStart} / span ${props.rowSpan}`};
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+`;
