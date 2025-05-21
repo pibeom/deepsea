@@ -58,25 +58,25 @@ const WaveCanvas = () => {
       ctx.clip();
 
       // === 빛 효과: 오른쪽 → 왼쪽 이동 ===
-      const lightWidth = 250;
-      const lightCount = 3;
+      // const lightWidth = 250;
+      // const lightCount = 3;
 
-      for (let i = 0; i < lightCount; i++) {
-        const xOffset = width - ((time * 0.3 + i * 300) % (width + lightWidth)); // 방향 반대로!
+      // for (let i = 0; i < lightCount; i++) {
+      //   const xOffset = width - ((time * 0.3 + i * 300) % (width + lightWidth)); // 방향 반대로!
 
-        const gradient = ctx.createLinearGradient(
-          xOffset,
-          0,
-          xOffset + lightWidth,
-          0,
-        );
-        gradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
-        gradient.addColorStop(0.5, 'rgba(255, 255, 255, 0.15)');
-        gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      //   const gradient = ctx.createLinearGradient(
+      //     xOffset,
+      //     0,
+      //     xOffset + lightWidth,
+      //     0,
+      //   );
+      //   gradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      //   gradient.addColorStop(0.5, 'rgba(255, 255, 255, 0.15)');
+      //   gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
 
-        ctx.fillStyle = gradient;
-        ctx.fillRect(xOffset, 0, lightWidth, height);
-      }
+      //   ctx.fillStyle = gradient;
+      //   ctx.fillRect(xOffset, 0, lightWidth, height);
+      // }
 
       ctx.restore();
 
@@ -103,7 +103,7 @@ const WaveCanvas = () => {
     <canvas
       ref={canvasRef}
       style={{
-        // position: 'absolute', // 👈 중요!
+        // position: 'absolute',
         top: 0,
         left: 0,
         width: '100%',

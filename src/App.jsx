@@ -41,17 +41,22 @@ function App() {
 export default App;
 
 const SeaContainer = styled.div`
-  background: linear-gradient(to top, rgb(247, 235, 195), skyblue);
-  width: 100vw;
+  background: linear-gradient(
+    to top,
+    rgb(247, 235, 195) 10%,
+    rgb(247, 235, 195) 20%,
+    skyblue
+  );
+  width: 100%;
   height: 952px;
   position: relative;
   z-index: 999;
-  // overflow-x: hidden;
+  overflow-x: hidden;
 `;
 
 const TitleWapper = styled.div`
   width: 100%;
-  height: 952px;
+  height: 100vh;
   flex-direction: column;
   display: flex;
   justify-content: center;
@@ -93,13 +98,14 @@ const OceanContainer = styled.div`
 const Ocean = styled.div`
   display: grid;
   padding: 0 15px;
-  background: linear-gradient(to top, black, #027eaa);
+  background: linear-gradient(to top, black, black 70%, #027eaa);
   grid-template-rows: repeat(300, 50px);
   grid-template-columns: repeat(8, 1fr);
   gap: 0px;
   justify-items: center;
   align-items: center;
   position: relative;
+  z-index: 2;
   // overflow: hidden;
 `;
 

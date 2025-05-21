@@ -2,8 +2,8 @@ import styled, { keyframes } from 'styled-components';
 
 const BubblesLayer = () => {
   const maxHeight = 300 * 50;
-  const bubbles = Array.from({ length: 100 }).map((_, i) => {
-    const size = Math.random() * 6 + 3; // 4~12px
+  const bubbles = Array.from({ length: 700 }).map((_, i) => {
+    const size = Math.random() * 7 + 3; // 4~12px
     const bottom = Math.random() * maxHeight;
     const left = Math.random() * 100;
     const duration = Math.random() * 3 + 3; // 3~6초
@@ -31,9 +31,9 @@ const floatUp = keyframes`
     transform: translateY(0) scale(0.5);
     opacity: 0;
   }
-  // 20% {
-  //   opacity: 1;
-  // }
+  20% {
+    opacity: 1;
+  }
   50% {
     transform: translateY(-30px) scale(1);
     opacity: 1;
