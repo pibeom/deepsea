@@ -19,20 +19,22 @@ function App() {
       </TitleWapper>
       <OceanContainer>
         <WaveCanvas />
-        <Ocean>
-          <BubblesLayer />
-          {oceanItems.map((item, index) => (
-            <GridItem
-              key={index}
-              colStart={item.colStart}
-              rowStart={item.rowStart}
-              colSpan={item.colSpan}
-              rowSpan={item.rowSpan}
-            >
-              <AnimalImage src={item.src} name={item.name} alt={item.alt} />
-            </GridItem>
-          ))}
-        </Ocean>
+        <OceanWrapper>
+          <Ocean>
+            <BubblesLayer />
+            {oceanItems.map((item, index) => (
+              <GridItem
+                key={index}
+                colStart={item.colStart}
+                rowStart={item.rowStart}
+                colSpan={item.colSpan}
+                rowSpan={item.rowSpan}
+              >
+                <AnimalImage src={item.src} name={item.name} alt={item.alt} />
+              </GridItem>
+            ))}
+          </Ocean>
+        </OceanWrapper>
       </OceanContainer>
     </SeaContainer>
   );
@@ -47,8 +49,8 @@ const SeaContainer = styled.div`
     rgb(247, 235, 195) 20%,
     skyblue
   );
-  width: 100%;
-  height: 952px;
+  width: 100vw;
+  height: 100vh;
   position: relative;
   z-index: 999;
   overflow-x: hidden;
@@ -56,7 +58,7 @@ const SeaContainer = styled.div`
 
 const TitleWapper = styled.div`
   width: 100%;
-  height: 100vh;
+  height: 100%;
   flex-direction: column;
   display: flex;
   justify-content: center;
@@ -95,10 +97,19 @@ const OceanContainer = styled.div`
   // background: linear-gradient(to top, rgb(18, 93, 114), rgb(7, 228, 206));
 `;
 
+const OceanWrapper = styled.div`
+  margin: 0 auto;
+  background: linear-gradient(to top, black, black 70%, #027eaa);
+  // position: relative;
+  // overflow: hidden;
+`;
+
 const Ocean = styled.div`
   display: grid;
   padding: 0 15px;
-  background: linear-gradient(to top, black, black 70%, #027eaa);
+  margin: 0 auto;
+  max-width: 1400px;
+  // background: linear-gradient(to top, black, black 70%, #027eaa);
   grid-template-rows: repeat(300, 50px);
   grid-template-columns: repeat(8, 1fr);
   gap: 0px;

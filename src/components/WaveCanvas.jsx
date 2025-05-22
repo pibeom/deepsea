@@ -43,10 +43,10 @@ const WaveCanvas = () => {
         ctx.lineTo(wavePoints[i].x, wavePoints[i].y);
       }
       ctx.strokeStyle = 'white';
-      ctx.lineWidth = 5; // 얇게 조정
+      ctx.lineWidth = 5; // 선두께
       ctx.stroke();
 
-      // === 클리핑 (파도 위로 빛 안 나가게) ===
+      // === 클리핑 ===
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(0, height);
