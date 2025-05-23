@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import WaveCanvas from './components/WaveCanvas';
 import AnimalImage from './components/AnimalImage';
 import BubblesLayer from './components/BubblesLayer';
+import DepthLineBar from './components/DepthLineBar';
 
 import { oceanItems } from './components/oceanItems';
 // import './App.css';
@@ -34,6 +35,7 @@ function App() {
               </GridItem>
             ))}
           </Ocean>
+          <DepthLineBar />
         </OceanWrapper>
       </OceanContainer>
     </SeaContainer>
