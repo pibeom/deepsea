@@ -23,12 +23,14 @@ const AnimalImage = styled.img`
   height: 100%;
   max-width: 100%;
   max-height: 100%;
-  display: grid;
+  object-fit: contain;
+  // display: grid;
 `;
 
 const AnimalName = styled.p`
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 200;
   text-align: center;
   color: #f7f1e3;
+  text-transform: uppercase;
 `;
