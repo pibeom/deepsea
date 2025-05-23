@@ -23,6 +23,11 @@ import QueenSnapper from '../images/queen-snapper.png';
 import PelagicStingray from '../images/pelagic-stingray.png';
 import SeaLion from '../images/sea-lion.png';
 import Leptoseris from '../images/leptoseris.png';
+import BullShark from '../images/bull-shark.png';
+import BlackDrum from '../images/black-drum.png';
+import GreenSeaTurtle from '../images/green-sea-turtle.png';
+import AtlanticMackerel from '../images/atlantic-mackerel.png';
+import Dentex from '../images/dentex.png';
 
 export const oceanItems = [
   {
@@ -72,8 +77,8 @@ export const oceanItems = [
   },
   {
     src: PolarBear,
-    name: '백곰',
-    alt: '백곰 이미지',
+    name: '북극곰',
+    alt: '북극곰 이미지',
     colStart: 4,
     rowStart: 8,
     colSpan: 4,
@@ -249,5 +254,50 @@ export const oceanItems = [
     rowStart: 46,
     colSpan: 1,
     rowSpan: 1,
+  },
+  {
+    src: BullShark,
+    name: '황소상어',
+    alt: '황소상어 이미지',
+    colStart: 4,
+    rowStart: 50,
+    colSpan: 4,
+    rowSpan: 3,
+  },
+  {
+    src: BlackDrum,
+    name: '흑돔',
+    alt: '흑돔 이미지',
+    colStart: 1,
+    rowStart: 55,
+    colSpan: 2,
+    rowSpan: 1,
+  },
+  {
+    src: GreenSeaTurtle,
+    name: '초록 바다거북',
+    alt: '초록 바다거북 이미지',
+    colStart: 3,
+    rowStart: 57,
+    colSpan: 3,
+    rowSpan: 2,
+  },
+  {
+    src: AtlanticMackerel,
+    name: '대서양 고등어',
+    alt: '대서양 고등어 이미지',
+    colStart: 2,
+    rowStart: 61,
+    colSpan: 2,
+    rowSpan: 1,
+  },
+  {
+    src: Dentex,
+    name: '덴텍스',
+    alt: '덴텍스 이미지',
+    colStart: 6,
+    rowStart: 62,
+    colSpan: 2,
+    rowSpan: 2,
   },
 ];
