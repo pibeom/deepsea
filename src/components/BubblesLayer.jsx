@@ -1,27 +1,32 @@
+import React, { useMemo } from 'react';
 import styled, { keyframes } from 'styled-components';
 
 const BubblesLayer = () => {
-  const maxHeight = 300 * 50;
-  const bubbles = Array.from({ length: 700 }).map((_, i) => {
-    const size = Math.random() * 7 + 3; // 4~12px
-    const bottom = Math.random() * maxHeight;
-    const left = Math.random() * 100;
-    const duration = Math.random() * 3 + 3; // 3~6초
-    const delay = Math.random() * 5;
+  const bubbles = useMemo(() => {
+    const visibleHeight = window.innerHeight;
+    const extendedHeight = visibleHeight * 1.5;
 
-    return (
-      <Bubble
-        key={i}
-        size={size}
-        bottom={bottom}
-        left={left}
-        duration={duration}
-        delay={delay}
-      />
-    );
-  });
+    return Array.from({ length: 200 }).map((_, i) => {
+      const size = Math.random() * 7 + 3; // 4~12px
+      const bottom = Math.random() * extendedHeight - visibleHeight * 0.25;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 3 + 3; // 3~6초
+      const delay = Math.random() * 5;
 
-  return <>{bubbles}</>;
+      return (
+        <Bubble
+          key={i}
+          size={size}
+          bottom={bottom}
+          left={left}
+          duration={duration}
+          delay={delay}
+        />
+      );
+    });
+  }, []);
+
+  return <BubbleWrapper>{bubbles}</BubbleWrapper>;
 };
 
 export default BubblesLayer;
@@ -44,6 +49,18 @@ const floatUp = keyframes`
   }
 `;
 
+const BubbleWrapper = styled.div`
+  position: fixed;
+  // position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+`;
+
 const Bubble = styled.div`
   position: absolute;
   bottom: ${(props) => props.bottom}px;
@@ -59,6 +76,4 @@ const Bubble = styled.div`
   animation: ${floatUp} ${(props) => props.duration}s ease-in-out infinite;
   animation-delay: ${(props) => props.delay}s;
   filter: blur(0.5px);
-  pointer-events: none;
-  z-index: 10;
 `;
