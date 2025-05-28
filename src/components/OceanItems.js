@@ -67,6 +67,35 @@ import AnglerFish from '../images/angler-fish.png';
 import Phronima from '../images/phronima.png';
 import OrangeRoughy from '../images/orange-roughy.png';
 import VenusFlytrapSeaAnemone from '../images/venus-flytrap-sea-anemone.png';
+import Blobfish from '../images/blobfish.png';
+import FrillShark from '../images/frill-shark.png';
+import GoblinShark from '../images/goblin-shark.png';
+import BubblegumCoral from '../images/bubblegum-coral.png';
+import Hatchetfish from '../images/hatchetfish.png';
+import Dragonfish from '../images/dragonfish.png';
+import BigRedJellyfish from '../images/big-red-jellyfish.png';
+import GreenlandHalibut from '../images/greenland-halibut.png';
+import GiantTubeWorm from '../images/giant-tube-worm.png';
+import YetiCrab from '../images/yeti-crab.png';
+import SixgillShark from '../images/sixgill-shark.png';
+import Narwhal from '../images/narwhal.png';
+import JewelSquid from '../images/jewel-squid.png';
+import SeaPen from '../images/sea-pen.png';
+import TelescopeOctopus from '../images/telescope-octopus.png';
+import GiantIsopod from '../images/giant-isopod.png';
+import GreenlandShark from '../images/greenland-shark.png';
+import ColossalSquid from '../images/colossal-squid.png';
+import BarreleyeFish from '../images/barreleye-fish.png';
+import ElephantSeal from '../images/elephant-seal.png';
+import Gigantactis from '../images/gigantactis.png';
+import Chimaeras from '../images/chimaeras.png';
+import Squidworm from '../images/squidworm.png';
+import BlackSwallower from '../images/black-swallower.png';
+import Viperfish from '../images/viperfish.png';
+import ScalyFootSnail from '../images/scaly-foot-snail.png';
+import VampireSquid from '../images/vampire-squid.png';
+import HeadlessChickenFish from '../images/headless-chicken-fish.png';
+import ZombieWorm from '../images/zombie-worm.png';
 
 export const oceanItems = [
   {
@@ -698,5 +727,266 @@ export const oceanItems = [
     rowStart: 381,
     colSpan: 2,
     rowSpan: 2,
+  },
+  {
+    src: Blobfish,
+    name: '블롭피쉬',
+    alt: '블롭피쉬 이미지',
+    colStart: 3,
+    rowStart: 388,
+    colSpan: 2,
+    rowSpan: 2,
+  },
+  {
+    src: FrillShark,
+    name: '주름상어',
+    alt: '주름상어 이미지',
+    colStart: 4,
+    rowStart: 400,
+    colSpan: 3,
+    rowSpan: 2,
+  },
+  {
+    src: GoblinShark,
+    name: '고블린상어',
+    alt: '고블린상어 이미지',
+    colStart: 4,
+    rowStart: 430,
+    colSpan: 3,
+    rowSpan: 2,
+  },
+  {
+    src: BubblegumCoral,
+    name: '버블검 코랄',
+    alt: '버블검 코랄 이미지',
+    colStart: 2,
+    rowStart: 443,
+    colSpan: 2,
+    rowSpan: 2,
+  },
+  {
+    src: Hatchetfish,
+    name: '도끼고기',
+    alt: '도끼고기 이미지',
+    colStart: 4,
+    rowStart: 457,
+    colSpan: 3,
+    rowSpan: 2,
+  },
+  {
+    src: Dragonfish,
+    name: '드래곤피쉬',
+    alt: '드래곤피쉬 이미지',
+    colStart: 4,
+    rowStart: 483,
+    colSpan: 2,
+    rowSpan: 1,
+  },
+  {
+    src: BigRedJellyfish,
+    name: '큰 붉은 해파리',
+    alt: '큰 붉은 해파리 이미지',
+    colStart: 4,
+    rowStart: 493,
+    colSpan: 3,
+    rowSpan: 3,
+  },
+  {
+    src: GreenlandHalibut,
+    name: '그린란드 대구',
+    alt: '그린란드 대구 이미지',
+    colStart: 5,
+    rowStart: 507,
+    colSpan: 3,
+    rowSpan: 2,
+  },
+  {
+    src: GiantTubeWorm,
+    name: '거대 튜브 벌레',
+    alt: '거대 튜브 벌레 이미지',
+    colStart: 4,
+    rowStart: 517,
+    colSpan: 3,
+    rowSpan: 4,
+  },
+  {
+    src: YetiCrab,
+    name: '예티 크랩',
+    alt: '예티 크랩 이미지',
+    colStart: 3,
+    rowStart: 550,
+    colSpan: 2,
+    rowSpan: 1,
+  },
+  {
+    src: SixgillShark,
+    name: '육아가미상어',
+    alt: '육아가미상어 이미지',
+    colStart: 3,
+    rowStart: 575,
+    colSpan: 5,
+    rowSpan: 2,
+  },
+  {
+    src: Narwhal,
+    name: '일각고래',
+    alt: '일각고래 이미지',
+    colStart: 4,
+    rowStart: 601,
+    colSpan: 2,
+    rowSpan: 1,
+  },
+  {
+    src: JewelSquid,
+    name: '보석오징어',
+    alt: '보석오징어 이미지',
+    colStart: 4,
+    rowStart: 633,
+    colSpan: 4,
+    rowSpan: 3,
+  },
+  {
+    src: SeaPen,
+    name: '바다펜',
+    alt: '바다펜 이미지',
+    colStart: 2,
+    rowStart: 658,
+    colSpan: 2,
+    rowSpan: 1,
+  },
+  {
+    src: TelescopeOctopus,
+    name: '망원경 문어',
+    alt: '망원경 문어 이미지',
+    colStart: 4,
+    rowStart: 667,
+    colSpan: 3,
+    rowSpan: 2,
+  },
+  {
+    src: GiantIsopod,
+    name: '거대 등각류',
+    alt: '거대 등각류 이미지',
+    colStart: 4,
+    rowStart: 700,
+    colSpan: 3,
+    rowSpan: 2,
+  },
+  {
+    src: GreenlandShark,
+    name: '그린란드 상어',
+    alt: '그린란드 상어 이미지',
+    colStart: 5,
+    rowStart: 720,
+    colSpan: 3,
+    rowSpan: 2,
+  },
+  {
+    src: ColossalSquid,
+    name: '거대 오징어',
+    alt: '거대 오징어 이미지',
+    colStart: 2,
+    rowStart: 733,
+    colSpan: 6,
+    rowSpan: 3,
+  },
+  {
+    src: BarreleyeFish,
+    name: '배럴아이 피쉬',
+    alt: '배럴아이 피쉬 이미지',
+    colStart: 4,
+    rowStart: 767,
+    colSpan: 3,
+    rowSpan: 2,
+  },
+  {
+    src: ElephantSeal,
+    name: '코끼리 물범',
+    alt: '코끼리 물범 이미지',
+    colStart: 4,
+    rowStart: 796,
+    colSpan: 4,
+    rowSpan: 3,
+  },
+  {
+    src: Gigantactis,
+    name: '기간탁티스',
+    alt: '기간탁티스 이미지',
+    colStart: 4,
+    rowStart: 833,
+    colSpan: 3,
+    rowSpan: 2,
+  },
+  {
+    src: Chimaeras,
+    name: '키메라',
+    alt: '키메라 이미지',
+    colStart: 6,
+    rowStart: 867,
+    colSpan: 3,
+    rowSpan: 2,
+  },
+  {
+    src: Squidworm,
+    name: '오징어벌레',
+    alt: '오징어벌레 이미지',
+    colStart: 4,
+    rowStart: 883,
+    colSpan: 3,
+    rowSpan: 2,
+  },
+  {
+    src: BlackSwallower,
+    name: '블랙스왈로어',
+    alt: '블랙스왈로어 이미지',
+    colStart: 5,
+    rowStart: 915,
+    colSpan: 3,
+    rowSpan: 2,
+  },
+  {
+    src: Viperfish,
+    name: '바이퍼피쉬',
+    alt: '바이퍼피쉬 이미지',
+    colStart: 3,
+    rowStart: 933,
+    colSpan: 1,
+    rowSpan: 2,
+  },
+  {
+    src: ScalyFootSnail,
+    name: '비늘발달팽이',
+    alt: '비늘발달팽이 이미지',
+    colStart: 3,
+    rowStart: 950,
+    colSpan: 2,
+    rowSpan: 2,
+  },
+  {
+    src: VampireSquid,
+    name: '뱀파이어 오징어',
+    alt: '뱀파이어 오징어 이미지',
+    colStart: 2,
+    rowStart: 968,
+    colSpan: 2,
+    rowSpan: 3,
+  },
+  {
+    src: HeadlessChickenFish,
+    name: '머리 없는 닭 물고기',
+    alt: '머리 없는 닭 물고기 이미지',
+    colStart: 6,
+    rowStart: 984,
+    colSpan: 2,
+    rowSpan: 2,
+  },
+  {
+    src: ZombieWorm,
+    name: '좀비 웜',
+    alt: '좀비 웜 이미지',
+    colStart: 3,
+    rowStart: 993,
+    colSpan: 1,
+    rowSpan: 1,
   },
 ];

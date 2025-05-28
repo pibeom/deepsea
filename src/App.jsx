@@ -7,6 +7,7 @@ import BubblesLayer from './components/BubblesLayer';
 import DepthLineBar from './components/DepthLineBar';
 
 import { oceanItems } from './components/oceanItems';
+import { oceanItemsB } from './components/oceanItemsB';
 // import './App.css';
 
 function App() {
@@ -36,8 +37,8 @@ function App() {
                 <AnimalImage src={item.src} name={item.name} alt={item.alt} />
               </GridItem>
             ))}
-            <TwilightZoneTitle>황혼지대</TwilightZoneTitle>
-            <MidnightZoneTitle>심야지대</MidnightZoneTitle>
+            <TwilightZoneTitle>황혼 지대</TwilightZoneTitle>
+            <MidnightZoneTitle>심야 지대</MidnightZoneTitle>
             <HumanDec>
               인간이 스쿠버 다이빙한 것 중 가장 깊게 다이빙한 기록은 수심
               332미터로 2014년 아흐메드 가브르입니다.
@@ -74,6 +75,104 @@ function App() {
               오렌지 러피는 최대 200년 까지 살 수 있습니다. 심해 생물은 종종 더
               긴 수명을 가지고 있습니다.
             </OrangeRoughyDec>
+            <GoblinSharkDec>
+              고블린 상어는 1억 2,500만 년 동안 존재해 온 계통의 유일한 현생
+              종이기 때문에 "살아있는 화석"으로 불립니다.
+            </GoblinSharkDec>
+            <BigRedJellyfishDec>
+              심해 생물 중 다수는 깊은 곳으로 잠수 할수록 스펙트럼에서 가장 먼저
+              사라지는 색깔이 빨간색이기 때문에 위장용으로 빨간색을 사용합니다.
+            </BigRedJellyfishDec>
+            <GiantTubeWormDec>
+              거대관벌레는 열수 분출구에서 영양분을 얻습니다.
+            </GiantTubeWormDec>
+            <GiantTubeWormDecB>
+              열수 분출곤은 바닷물이 매우 뜨거운 화산암을 통과하면서 형성됩니다.
+              대부분의 동물에게 독성이 있는 중금속을 방출합니다.
+            </GiantTubeWormDecB>
+            <GiantTubeWormDecC>
+              하지만 그러한 극한 상황에서도 특수한 생명체는 생존 방법을
+              찾습니다.
+            </GiantTubeWormDecC>
+            <YetiCrabDec>예티 크랩은 열수 분출구에서 산다.</YetiCrabDec>
+            <SixgillSharkDec>
+              육아가미상어는 낮에는 깊은 바닷물에서, 밤에는 얕은 바닷물에서
+              지냅니다. 전 세계 어디에서나 발견할 수 있습니다.
+            </SixgillSharkDec>
+            <NarwhalDec>
+              일각고래는 먹이를 찾아 하루에 최대 15번까지 이 깊이까지
+              잠수합니다.
+            </NarwhalDec>
+            <TelescopeOctopusDec>
+              망원경 문어는 거의 완전히 투명하고 독특한 돌출된 눈을 가지고
+              있습니다.
+            </TelescopeOctopusDec>
+            <GiantIsopodDec>
+              심해에서는 음식을 먹는 일이 드뭅니다. 샘해 생물들은 이에
+              적응했습니다. 한 거대 등각류는 포획된 상태에서 5년 동안 아무것도
+              먹지 않았습니다.
+            </GiantIsopodDec>
+            <ColossalSquidDec>
+              거대오징어는 알려진 오징어 종 중 가장 큰 종입니다. 길이는 10미터에
+              달하고 무게는 최대 700kg에 달합니다.
+            </ColossalSquidDec>
+            <BarreleyeFishDec>
+              배럴아이피쉬는 머리가 투명해서 눈으로 더 많은 빛을 모을 수
+              있습니다.
+            </BarreleyeFishDec>
+            <SquidwormDec>오징어인가, 벌레인가? 벌레예요.</SquidwormDec>
+            <BlackSwallowerDec>
+              블랙스왈로어들은 물고기를 통째로 삼킬 수 있습니다. 심지어 자신
+              보다 훨씬 큰 물고기도요!
+            </BlackSwallowerDec>
+            <ScalyFootSnailDec>
+              비늘발달팽이는 발의 철판과 황화철로 만든 철 껍질에서 그 이름을
+              얻었습니다.
+            </ScalyFootSnailDec>
+            <VampireSquidDec>
+              뱀파이어 오징어는 얕은 물에서 떨어지는 유기물인 바닷눈을 먹습니다.
+            </VampireSquidDec>
+            <HeadlessChickenFishDec>
+              머리 없는 닭 물고기는 날개와 같은 지느러미를 가지고 있어 헤엄칠 수
+              있는 해삼입니다.
+            </HeadlessChickenFishDec>
+          </Ocean>
+          <Ocean ref={oceanRef} data-ocean>
+            {oceanItemsB.map((item, index) => (
+              <GridItem
+                key={index}
+                colStart={item.colStart}
+                rowStart={item.rowStart}
+                colSpan={item.colSpan}
+                rowSpan={item.rowSpan}
+              >
+                <AnimalImage src={item.src} name={item.name} alt={item.alt} />
+              </GridItem>
+            ))}
+            <AbyssalZoneTitle>심연 지대</AbyssalZoneTitle>
+            <AbyssalZoneDec>
+              이곳의 기온은 영하에 가깝고 극심한 압력에서 살아남을 수 있는
+              동물은 거의 없습니다.
+            </AbyssalZoneDec>
+            <CuvierDec>
+              퀴비에부리고래는 가장 깊은 곳까지 잠수하는 포유류입니다.
+            </CuvierDec>
+            <CookieCutterSharkDec>
+              이 상어는 먹이에게서 쿠키 모양의 덩어리를 꺼냅니다.
+            </CookieCutterSharkDec>
+            <MidnightZoneDecC>이는 바다의 평균 깊이입니다.</MidnightZoneDecC>
+            <MidnightZoneDecD>
+              하지만 어떤 곳에서는 상황이 더 심각해집니다.
+            </MidnightZoneDecD>
+            <MidnightZoneDecE>훨씬 더 깊죠.</MidnightZoneDecE>
+            <TitanicDec>
+              1912년 4월 14일, 타이타닉호는 3,800m 깊이의 최후의 안식처로
+              가라앉았습니다.
+            </TitanicDec>
+            <ToothfishDec>
+              파타고니아 이빨고기는 영하의 온도에서도 얼지 않도록 조직에 부동액
+              단백질을 함유하고 있습니다.
+            </ToothfishDec>
           </Ocean>
           <DepthLineBar />
         </OceanWrapper>
@@ -288,6 +387,268 @@ const OrangeRoughyDec = styled.span`
   color: white;
   grid-column: 2 / span 3;
   grid-row: 370 / span 4;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const GoblinSharkDec = styled.span`
+  color: white;
+  grid-column: 3 / span 5;
+  grid-row: 433 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const BigRedJellyfishDec = styled.span`
+  color: white;
+  grid-column: 3 / span 5;
+  grid-row: 497 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const GiantTubeWormDec = styled.span`
+  color: white;
+  grid-column: 3 / span 4;
+  grid-row: 522 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const GiantTubeWormDecB = styled.span`
+  color: white;
+  grid-column: 3 / span 4;
+  grid-row: 532 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const GiantTubeWormDecC = styled.span`
+  color: white;
+  grid-column: 3 / span 4;
+  grid-row: 540 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const YetiCrabDec = styled.span`
+  color: white;
+  grid-column: 2 / span 5;
+  grid-row: 552 / span 1;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const SixgillSharkDec = styled.span`
+  color: white;
+  grid-column: 3 / span 5;
+  grid-row: 578 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const NarwhalDec = styled.span`
+  color: white;
+  grid-column: 1 / span 8;
+  grid-row: 604 / span 1;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const TelescopeOctopusDec = styled.span`
+  color: white;
+  grid-column: 3 / span 4;
+  grid-row: 670 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const GiantIsopodDec = styled.span`
+  color: white;
+  grid-column: 4 / span 5;
+  grid-row: 703 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const ColossalSquidDec = styled.span`
+  color: white;
+  grid-column: 3 / span 5;
+  grid-row: 737 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const BarreleyeFishDec = styled.span`
+  color: white;
+  grid-column: 3 / span 4;
+  grid-row: 770 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const SquidwormDec = styled.span`
+  color: white;
+  grid-column: 2 / span 6;
+  grid-row: 886 / span 1;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const BlackSwallowerDec = styled.span`
+  color: white;
+  grid-column: 4 / span 4;
+  grid-row: 918 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const ScalyFootSnailDec = styled.span`
+  color: white;
+  grid-column: 3 / span 4;
+  grid-row: 953 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const VampireSquidDec = styled.span`
+  color: white;
+  grid-column: 2 / span 3;
+  grid-row: 972 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const HeadlessChickenFishDec = styled.span`
+  color: white;
+  grid-column: 5 / span 3;
+  grid-row: 987 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const CuvierDec = styled.span`
+  color: white;
+  grid-column: 2 / span 6;
+  grid-row: 4 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const CookieCutterSharkDec = styled.span`
+  color: white;
+  grid-column: 3 / span 4;
+  grid-row: 137 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const MidnightZoneDecC = styled.span`
+  color: white;
+  grid-column: 3 / span 4;
+  grid-row: 230 / span 1;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const MidnightZoneDecD = styled.span`
+  color: white;
+  grid-column: 2 / span 6;
+  grid-row: 233 / span 1;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const MidnightZoneDecE = styled.span`
+  color: white;
+  grid-column: 4 / span 2;
+  grid-row: 248 / span 1;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const TitanicDec = styled.span`
+  color: white;
+  grid-column: 3 / span 4;
+  grid-row: 274 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const ToothfishDec = styled.span`
+  color: white;
+  grid-column: 2 / span 4;
+  grid-row: 303 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+`;
+const AbyssalZoneTitle = styled.span`
+  color: #eabdff;
+  grid-column: 3 / span 4;
+  grid-row: 333 / span 1;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 700;
+  text-transform: uppercase;
+`;
+const AbyssalZoneDec = styled.span`
+  color: white;
+  grid-column: 3 / span 4;
+  grid-row: 337 / span 2;
   display: grid;
   flex-direction: column;
   align-items: center;
