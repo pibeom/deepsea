@@ -13,6 +13,9 @@ function AnlmalImage({ src, name, alt }) {
 export default AnlmalImage;
 
 const ImageWrapper = styled.div`
+  height: 100%;
+  width: 100%;
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -24,10 +27,12 @@ const AnimalImage = styled.img`
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  // display: grid;
 `;
 
 const AnimalName = styled.p`
+  width: 100vw;
+  position: absolute;
+  bottom: -30px;
   font-size: 16px;
   font-weight: 200;
   text-align: center;
