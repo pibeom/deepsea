@@ -18,6 +18,8 @@ import TripodFish from '../images/tripod-fish.png';
 import Caridea from '../images/caridea.png';
 import FacelessFish from '../images/faceless-fish.png';
 import Amphipoda from '../images/amphipoda.png';
+import brittleStar from '../images/brittle-star.png';
+import AbyssalSpiderfish from '../images/abyssal-spiderfish.png';
 
 export const oceanItemsB = [
   {
@@ -199,5 +201,23 @@ export const oceanItemsB = [
     rowStart: 768,
     colSpan: 1,
     rowSpan: 1,
+  },
+  {
+    src: brittleStar,
+    name: '별가사리',
+    alt: '별가사리 이미지',
+    colStart: 3,
+    rowStart: 834,
+    colSpan: 2,
+    rowSpan: 2,
+  },
+  {
+    src: AbyssalSpiderfish,
+    name: '심해거미물고기',
+    alt: '심해거미물고기 이미지',
+    colStart: 5,
+    rowStart: 868,
+    colSpan: 1,
+    rowSpan: 2,
   },
 ];
