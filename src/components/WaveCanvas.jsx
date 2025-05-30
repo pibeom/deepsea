@@ -103,10 +103,11 @@ const WaveCanvas = () => {
     <canvas
       ref={canvasRef}
       style={{
-        // position: 'absolute',
-        top: 0,
+        position: 'absolute',
+        top: 561,
         left: 0,
         width: '100%',
+        height: '50vh',
         display: 'block',
         zIndex: 0, // 👈 배경으로!
         pointerEvents: 'none', // 클릭 막지 않도록

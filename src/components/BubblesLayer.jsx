@@ -36,28 +36,29 @@ const floatUp = keyframes`
     transform: translateY(0) scale(0.5);
     opacity: 0;
   }
-  20% {
-    opacity: 1;
-  }
+  // 20% {
+  //   opacity: 1;
+  // }
   50% {
-    transform: translateY(-30px) scale(1);
+    transform: translateY(30px) scale(1);
     opacity: 1;
   }
   100% {
-    transform: translateY(-60px) scale(0.5);
+    transform: translateY(60px) scale(0.5);
     opacity: 0;
   }
 `;
 
 const BubbleWrapper = styled.div`
   position: fixed;
-  // position: absolute;
+  // position: relative;
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
   pointer-events: none;
   z-index: 10;
+  // z-index: 100;
   overflow: hidden;
 `;
 
