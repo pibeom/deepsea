@@ -802,8 +802,8 @@ export const oceanItems = [
   },
   {
     src: GiantTubeWorm,
-    name: '거대 튜브 벌레',
-    alt: '거대 튜브 벌레 이미지',
+    name: '거대관 벌레',
+    alt: '거대관 벌레 이미지',
     colStart: 4,
     rowStart: 517,
     colSpan: 3,
