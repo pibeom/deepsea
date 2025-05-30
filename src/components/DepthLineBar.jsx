@@ -1,23 +1,122 @@
+import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 
+const depthStages = [
+  {
+    label: '표층',
+    max: 200,
+    color: '#00cfff',
+    description: '광량이 충분한 유광층',
+  },
+  {
+    label: '중층',
+    max: 1000,
+    color: '#0077be',
+    description: '빛이 점차 없어지는 미광층',
+  },
+  {
+    label: '점심층',
+    max: 4000,
+    color: '#003f5c',
+    description: '빛이 들지 않는 무광층',
+  },
+  {
+    label: '심해층',
+    max: 6000,
+    color: '#1a1a40',
+    description: '빛이 들지 않는 무광층',
+  },
+  {
+    label: '초심해층',
+    max: 11034,
+    color: '#0d0d26',
+    description: '빛이 들지 않는 무광층',
+  },
+];
+
+function getCurrentStage(depth) {
+  return (
+    depthStages.find((stage) => depth <= stage.max) ||
+    depthStages[depthStages.length - 1]
+  );
+}
+
 function DepthLineBar() {
-  return <BarContainer>수심 {0} 미터</BarContainer>;
+  const [depth, setDepth] = useState(0);
+
+  useEffect(() => {
+    const scrollContainer = document.getElementById('scroll-container'); // 부모의 스크롤 div
+
+    const handleScroll = () => {
+      const scrollTop = scrollContainer.scrollTop;
+      const maxScroll =
+        scrollContainer.scrollHeight - scrollContainer.clientHeight;
+      const scrollRatio = scrollTop / maxScroll;
+      const maxDepth = 11034;
+      const currentDepth = Math.round(scrollRatio * maxDepth);
+      setDepth(currentDepth);
+    };
+
+    if (scrollContainer) {
+      scrollContainer.addEventListener('scroll', handleScroll);
+      handleScroll(); // 초기화
+
+      return () => scrollContainer.removeEventListener('scroll', handleScroll);
+    }
+  }, []);
+
+  const stage = getCurrentStage(depth);
+
+  return (
+    <BarContainer>
+      <Label style={{ color: stage.color }}>{stage.label}</Label>
+      <Description>{stage.description}</Description>
+      <Depth>수심 {depth}M</Depth>
+    </BarContainer>
+  );
 }
 
 export default DepthLineBar;
 
-const BarContainer = styled.p`
-  border-bottom: 1px dashed hsla(0, 0%, 100%, 0.2);
-  bottom: 18%;
-  color: #fff;
-  font-family: Roboto, sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  padding-bottom: 10px;
+const BarContainer = styled.div`
   position: sticky;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  bottom: 18%;
+  width: 100%;
+  gap: 10px;
   text-align: center;
   transform: translateY(-50%);
-  transition: opacity 0.3s ease-in-out;
-  width: 100%;
   z-index: 3;
+  padding: 12px 0;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(4px);
+  border-top: 1px dashed hsla(0, 0%, 100%, 0.2);
+  border-bottom: 1px dashed hsla(0, 0%, 100%, 0.2);
+  transition: opacity 0.3s ease-in-out;
+`;
+
+const Label = styled.div`
+  display: flex;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+`;
+
+const Description = styled.div`
+  display: flex;
+  color: #ccc;
+  font-size: 16px;
+  margin: auto 0;
+  justify-content: center;
+  text-align: center;
+`;
+
+const Depth = styled.div`
+  color: #fff;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin: auto 0;
 `;
