@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import viteLogo from '/vite.svg';
+// import viteLogo from '/vite.svg';
 import styled from 'styled-components';
 import WaveCanvas from './components/WaveCanvas';
 import AnimalImage from './components/AnimalImage';
@@ -21,9 +21,9 @@ function App() {
       style={{ overflowY: 'auto', height: '100vh' }}
     >
       <TitleWapper>
-        <Logo href="https://vite.dev" target="_blank">
+        {/* <Logo href="https://vite.dev" target="_blank">
           <img src={viteLogo} alt="로고" />
-        </Logo>
+        </Logo> */}
         <Title>심해 해양생물</Title>
         <Describe>심해의 해양생물들을 알아볼까요?</Describe>
       </TitleWapper>
