@@ -7,7 +7,7 @@ import BubblesLayer from './components/BubblesLayer';
 import DepthLineBar from './components/DepthLineBar';
 import OceanBottomtop from './images/ocean-bottom-top.svg';
 
-import { oceanItems } from './components/oceanItems';
+import { oceanItems } from './components/OceanItems';
 import { oceanItemsB } from './components/OceanItemsB';
 import { oceanItemsC } from './components/OceanItemsC';
 import { oceanItemsD } from './components/OceanItemsD';
