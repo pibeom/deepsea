@@ -401,7 +401,7 @@ const GridItem = styled.div`
 `;
 
 const SurfaceZoneTitle = styled.span`
-  color: #eabdff;
+  color: #00cfff;
   position: absolute;
   top: 800px;
   left: 50%;
@@ -417,7 +417,7 @@ const SurfaceZoneTitle = styled.span`
 `;
 
 const TwilightZoneTitle = styled.span`
-  color: #eabdff;
+  color: #0077be;
   grid-column: 2 / span 6;
   grid-row: 66 / span 1;
   display: grid;
@@ -430,7 +430,7 @@ const TwilightZoneTitle = styled.span`
 `;
 
 const MidnightZoneTitle = styled.span`
-  color: #eabdff;
+  color: #003f5c;
   grid-column: 3 / span 4;
   grid-row: 333 / span 1;
   display: grid;
@@ -713,7 +713,7 @@ const ScalyFootSnailDec = styled.span`
 const VampireSquidDec = styled.span`
   color: white;
   grid-column: 2 / span 3;
-  grid-row: 972 / span 2;
+  grid-row: 973 / span 2;
   display: grid;
   flex-direction: column;
   align-items: center;
@@ -801,7 +801,7 @@ const ToothfishDec = styled.span`
   font-size: 24px;
 `;
 const AbyssalZoneTitle = styled.span`
-  color: #eabdff;
+  color: #262691;
   grid-column: 3 / span 4;
   grid-row: 333 / span 1;
   display: grid;
@@ -833,7 +833,7 @@ const AbyssalZoneDecB = styled.span`
   font-size: 24px;
 `;
 const HadalZoneTitle = styled.span`
-  color: #eabdff;
+  color: #4921ad;
   grid-column: 3 / span 4;
   grid-row: 2 / span 1;
   display: grid;

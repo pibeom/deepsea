@@ -23,13 +23,13 @@ const depthStages = [
   {
     label: '심해층',
     max: 6000,
-    color: '#1a1a40',
+    color: '#262691',
     description: '빛이 들지 않는 무광층',
   },
   {
     label: '초심해층',
     max: 11034,
-    color: '#0d0d26',
+    color: '#4921ad',
     description: '빛이 들지 않는 무광층',
   },
 ];
@@ -45,7 +45,7 @@ function DepthLineBar() {
   const [depth, setDepth] = useState(0);
 
   useEffect(() => {
-    const scrollContainer = document.getElementById('scroll-container'); // 부모의 스크롤 div
+    const scrollContainer = document.getElementById('scroll-container');
 
     const handleScroll = () => {
       const scrollTop = scrollContainer.scrollTop;
@@ -59,7 +59,7 @@ function DepthLineBar() {
 
     if (scrollContainer) {
       scrollContainer.addEventListener('scroll', handleScroll);
-      handleScroll(); // 초기화
+      handleScroll();
 
       return () => scrollContainer.removeEventListener('scroll', handleScroll);
     }
@@ -68,7 +68,7 @@ function DepthLineBar() {
   const stage = getCurrentStage(depth);
 
   return (
-    <BarContainer>
+    <BarContainer style={{ opacity: depth >= 1 ? 1 : 0 }}>
       <Label style={{ color: stage.color }}>{stage.label}</Label>
       <Description>{stage.description}</Description>
       <Depth>수심 {depth}M</Depth>
