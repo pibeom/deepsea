@@ -451,6 +451,7 @@ const HumanDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 
 const SeaAngelDec = styled.span`
@@ -462,6 +463,7 @@ const SeaAngelDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 
 const JSpiderCrabDec = styled.span`
@@ -473,6 +475,7 @@ const JSpiderCrabDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 
 const CoelacanthDec = styled.span`
@@ -484,6 +487,7 @@ const CoelacanthDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 
 const GiantOarfishDec = styled.span`
@@ -495,6 +499,7 @@ const GiantOarfishDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 
 const LbackSeaTurtleDec = styled.span`
@@ -506,6 +511,7 @@ const LbackSeaTurtleDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 
 const TwilightZoneDec = styled.span`
@@ -517,6 +523,7 @@ const TwilightZoneDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 
 const MidnightZoneDecA = styled.span`
@@ -528,6 +535,7 @@ const MidnightZoneDecA = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 
 const MidnightZoneDecB = styled.span`
@@ -539,6 +547,7 @@ const MidnightZoneDecB = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const AnglerFishDec = styled.span`
   color: white;
@@ -549,6 +558,7 @@ const AnglerFishDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const OrangeRoughyDec = styled.span`
   color: white;
@@ -559,6 +569,7 @@ const OrangeRoughyDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const GoblinSharkDec = styled.span`
   color: white;
@@ -569,6 +580,7 @@ const GoblinSharkDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const BigRedJellyfishDec = styled.span`
   color: white;
@@ -579,6 +591,7 @@ const BigRedJellyfishDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const GiantTubeWormDec = styled.span`
   color: white;
@@ -589,6 +602,7 @@ const GiantTubeWormDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const GiantTubeWormDecB = styled.span`
   color: white;
@@ -599,6 +613,7 @@ const GiantTubeWormDecB = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const GiantTubeWormDecC = styled.span`
   color: white;
@@ -609,6 +624,7 @@ const GiantTubeWormDecC = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const YetiCrabDec = styled.span`
   color: white;
@@ -619,6 +635,7 @@ const YetiCrabDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const SixgillSharkDec = styled.span`
   color: white;
@@ -629,6 +646,7 @@ const SixgillSharkDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const NarwhalDec = styled.span`
   color: white;
@@ -639,6 +657,7 @@ const NarwhalDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const TelescopeOctopusDec = styled.span`
   color: white;
@@ -649,6 +668,7 @@ const TelescopeOctopusDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const GiantIsopodDec = styled.span`
   color: white;
@@ -659,6 +679,7 @@ const GiantIsopodDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const ColossalSquidDec = styled.span`
   color: white;
@@ -669,6 +690,7 @@ const ColossalSquidDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const BarreleyeFishDec = styled.span`
   color: white;
@@ -679,6 +701,7 @@ const BarreleyeFishDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const SquidwormDec = styled.span`
   color: white;
@@ -689,6 +712,7 @@ const SquidwormDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const BlackSwallowerDec = styled.span`
   color: white;
@@ -699,6 +723,7 @@ const BlackSwallowerDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const ScalyFootSnailDec = styled.span`
   color: white;
@@ -709,6 +734,7 @@ const ScalyFootSnailDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const VampireSquidDec = styled.span`
   color: white;
@@ -719,6 +745,7 @@ const VampireSquidDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const HeadlessChickenFishDec = styled.span`
   color: white;
@@ -729,6 +756,7 @@ const HeadlessChickenFishDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const CuvierDec = styled.span`
   color: white;
@@ -739,6 +767,7 @@ const CuvierDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const CookieCutterSharkDec = styled.span`
   color: white;
@@ -749,6 +778,7 @@ const CookieCutterSharkDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const MidnightZoneDecC = styled.span`
   color: white;
@@ -759,6 +789,7 @@ const MidnightZoneDecC = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const MidnightZoneDecD = styled.span`
   color: white;
@@ -769,6 +800,7 @@ const MidnightZoneDecD = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const MidnightZoneDecE = styled.span`
   color: white;
@@ -779,6 +811,7 @@ const MidnightZoneDecE = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const TitanicDec = styled.span`
   color: white;
@@ -789,6 +822,7 @@ const TitanicDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const ToothfishDec = styled.span`
   color: white;
@@ -799,6 +833,7 @@ const ToothfishDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const AbyssalZoneTitle = styled.span`
   color: #262691;
@@ -821,6 +856,7 @@ const AbyssalZoneDecA = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const AbyssalZoneDecB = styled.span`
   color: white;
@@ -831,6 +867,7 @@ const AbyssalZoneDecB = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const HadalZoneTitle = styled.span`
   color: #4921ad;
@@ -853,6 +890,7 @@ const HadalZoneDecA = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const HadalZoneDecB = styled.span`
   color: white;
@@ -863,6 +901,7 @@ const HadalZoneDecB = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const HadalZoneDecC = styled.span`
   color: white;
@@ -873,6 +912,7 @@ const HadalZoneDecC = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const HadalZoneDecD = styled.span`
   color: white;
@@ -883,6 +923,7 @@ const HadalZoneDecD = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const HadalZoneDecE = styled.span`
   color: white;
@@ -893,6 +934,7 @@ const HadalZoneDecE = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const HadalZoneDecF = styled.span`
   color: white;
@@ -903,6 +945,7 @@ const HadalZoneDecF = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const HadalZoneDecG = styled.span`
   color: white;
@@ -913,6 +956,7 @@ const HadalZoneDecG = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const HadalZoneDecH = styled.span`
   color: white;
@@ -923,6 +967,7 @@ const HadalZoneDecH = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const HadalZoneDecI = styled.span`
   color: white;
@@ -933,6 +978,7 @@ const HadalZoneDecI = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const HadalZoneDecJ = styled.span`
   color: white;
@@ -943,6 +989,7 @@ const HadalZoneDecJ = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const HadalZoneDecK = styled.span`
   color: white;
@@ -953,6 +1000,7 @@ const HadalZoneDecK = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const HadalZoneDecL = styled.span`
   color: white;
@@ -963,16 +1011,18 @@ const HadalZoneDecL = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const UssJohnstonDec = styled.span`
   color: white;
   grid-column: 3 / span 5;
-  grid-row: 81 / span 2;
+  grid-row: 285 / span 2;
   display: grid;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
 const CombJellyDec = styled.span`
   color: white;
@@ -983,4 +1033,5 @@ const CombJellyDec = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
+  font-weight: 500;
 `;
