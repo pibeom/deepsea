@@ -11,7 +11,7 @@ export const oceanItemsC = [
     name: 'USS 존스턴 난파선',
     alt: 'USS 존스턴 난파선 이미지',
     colStart: 3,
-    rowStart: 75,
+    rowStart: 279,
     colSpan: 5,
     rowSpan: 5,
   },
@@ -36,7 +36,7 @@ export const oceanItemsC = [
   {
     src: CombJelly,
     name: '빗해파리',
-    alt: '빅해파리 이미지',
+    alt: '빗해파리 이미지',
     colStart: 5,
     rowStart: 408,
     colSpan: 3,
