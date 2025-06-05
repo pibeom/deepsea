@@ -1,5 +1,15 @@
 import { createGlobalStyle } from 'styled-components';
 
+import Pretendard100 from '../assets/fonts/Pretendard-Thin.ttf';
+import Pretendard200 from '../assets/fonts/Pretendard-ExtraLight.ttf';
+import Pretendard300 from '../assets/fonts/Pretendard-Light.ttf';
+import Pretendard400 from '../assets/fonts/Pretendard-Regular.ttf';
+import Pretendard500 from '../assets/fonts/Pretendard-Medium.ttf';
+import Pretendard600 from '../assets/fonts/Pretendard-SemiBold.ttf';
+import Pretendard700 from '../assets/fonts/Pretendard-Bold.ttf';
+import Pretendard800 from '../assets/fonts/Pretendard-ExtraBold.ttf';
+import Pretendard900 from '../assets/fonts/Pretendard-Black.ttf';
+
 const GlobalStyles = createGlobalStyle`
   /* Reset CSS */
   *,
@@ -33,10 +43,81 @@ const GlobalStyles = createGlobalStyle`
   html, body {
     height: 100%;
     line-height: 1.5;
-    font-family: 'Noto Sans KR', sans-serif;
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
     background-color: #fff;
     color: #000;
   }
+
+  @font-face {
+      font-family: 'Pretendard';
+      src: url(${Pretendard100}) format('truetype');
+      font-weight: 100;
+      font-style: normal;
+      font-display: swap;
+    }
+  @font-face {
+      font-family: 'Pretendard';
+      src: url(${Pretendard200}) format('truetype');
+      font-weight: 200;
+      font-style: normal;
+      font-display: swap;
+    }    
+
+  @font-face {
+      font-family: 'Pretendard';
+      src: url(${Pretendard300}) format('truetype');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+
+  @font-face {
+      font-family: 'Pretendard';
+      src: url(${Pretendard400}) format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+  @font-face {
+      font-family: 'Pretendard';
+      src: url(${Pretendard500}) format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+  @font-face {
+      font-family: 'Pretendard';
+      src: url(${Pretendard600}) format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+  @font-face {
+      font-family: 'Pretendard';
+      src: url(${Pretendard700}) format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+      
+  @font-face {
+      font-family: 'Pretendard';
+      src: url(${Pretendard800}) format('truetype');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+  @font-face {
+      font-family: 'Pretendard';
+      src: url(${Pretendard900}) format('truetype');
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
 
   /* HTML5 display-role reset for older browsers */
   article, aside, details, figcaption, figure,
