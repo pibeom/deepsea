@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useEffect } from 'react';
 // import viteLogo from '/vite.svg';
 import styled from 'styled-components';
 import WaveCanvas from './components/WaveCanvas';
@@ -11,10 +11,23 @@ import { oceanItems } from './components/OceanItems';
 import { oceanItemsB } from './components/OceanItemsB';
 import { oceanItemsC } from './components/OceanItemsC';
 import { oceanItemsD } from './components/OceanItemsD';
-// import './App.css';
 
 function App() {
   const oceanRef = useRef(null);
+  useEffect(() => {
+    const preventClick = (e) => {
+      e.preventDefault();
+    };
+
+    // 좌클릭 (mousedown)과 우클릭 (contextmenu) 막기
+    document.addEventListener('mousedown', preventClick);
+    document.addEventListener('contextmenu', preventClick);
+
+    return () => {
+      document.removeEventListener('mousedown', preventClick);
+      document.removeEventListener('contextmenu', preventClick);
+    };
+  }, []);
   return (
     <SeaContainer
       id="scroll-container"
@@ -378,7 +391,7 @@ const OceanBottomImg = styled.img`
   max-width: 100%;
   // height: 10px;
   position: relative;
-  top: 0px;
+  // top: 0px;
   z-index: 999;
 `;
 
