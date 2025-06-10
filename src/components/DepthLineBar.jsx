@@ -71,7 +71,10 @@ function DepthLineBar() {
     <BarContainer style={{ opacity: depth >= 1 ? 1 : 0 }}>
       <Label style={{ color: stage.color }}>{stage.label}</Label>
       <Description>{stage.description}</Description>
-      <Depth>수심 {depth}M</Depth>
+      <Depth>
+        <DepthTitle>수심</DepthTitle>
+        <DepthValue>{depth}M</DepthValue>
+      </Depth>
     </BarContainer>
   );
 }
@@ -115,8 +118,21 @@ const Description = styled.div`
 
 const Depth = styled.div`
   color: #fff;
-  justify-content: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
   font-size: 28px;
   font-weight: 700;
   margin: auto 0;
+  gap: 9px;
+  width: 172px;
+`;
+
+const DepthTitle = styled.div`
+  display: flex;
+  justify-content: flex-start;
+`;
+
+const DepthValue = styled.div`
+  display: flex;
 `;
