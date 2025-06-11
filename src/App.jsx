@@ -416,7 +416,7 @@ const GridItem = styled.div`
 const SurfaceZoneTitle = styled.span`
   color: #00cfff;
   position: absolute;
-  top: 800px;
+  bottom: 100px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
