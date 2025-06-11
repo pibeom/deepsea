@@ -132,7 +132,7 @@ function App() {
               있습니다.
             </TelescopeOctopusDec>
             <GiantIsopodDec>
-              심해에서는 음식을 먹는 일이 드뭅니다. 샘해 생물들은 이에
+              심해에서는 음식을 먹는 일이 드뭅니다. 심해 생물들은 이에
               적응했습니다. 한 거대 등각류는 포획된 상태에서 5년 동안 아무것도
               먹지 않았습니다.
             </GiantIsopodDec>
