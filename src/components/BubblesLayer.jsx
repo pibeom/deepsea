@@ -6,7 +6,7 @@ const BubblesLayer = () => {
     const visibleHeight = window.innerHeight;
     const extendedHeight = visibleHeight * 1.5;
 
-    return Array.from({ length: 200 }).map((_, i) => {
+    return Array.from({ length: 300 }).map((_, i) => {
       const size = Math.random() * 7 + 3; // 4~12px
       const bottom = Math.random() * extendedHeight - visibleHeight * 0.25;
       const left = Math.random() * 100;

@@ -34,7 +34,7 @@ const AnimalName = styled.p`
   position: absolute;
   bottom: -30px;
   font-size: 16px;
-  font-weight: 200;
+  font-weight: 300;
   text-align: center;
   color: #f7f1e3;
   text-transform: uppercase;

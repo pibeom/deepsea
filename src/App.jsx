@@ -329,6 +329,7 @@ const Title = styled.h2`
   font-size: 76px;
   font-weight: 700;
   text-align: center;
+  font-family: 'WarhavenB';
 `;
 
 const Describe = styled.p`
@@ -370,6 +371,7 @@ const Ocean = styled.div`
   z-index: 2;
   overflow: hidden;
 `;
+
 const OceanS = styled.div`
   display: grid;
   padding: 0 15px;
@@ -388,7 +390,7 @@ const OceanS = styled.div`
 
 const OceanBottomImg = styled.img`
   background: black;
-  max-width: 100%;
+  width: 100%;
   // height: 10px;
   position: relative;
   // top: 0px;
@@ -423,6 +425,7 @@ const SurfaceZoneTitle = styled.span`
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  font-family: 'WarhavenB';
   font-size: 48px;
   font-weight: 700;
   z-index: 999;
@@ -437,6 +440,7 @@ const TwilightZoneTitle = styled.span`
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  font-family: 'WarhavenB';
   font-size: 48px;
   font-weight: 700;
   text-transform: uppercase;
@@ -450,6 +454,7 @@ const MidnightZoneTitle = styled.span`
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  font-family: 'WarhavenB';
   font-size: 48px;
   font-weight: 700;
   text-transform: uppercase;
@@ -535,6 +540,7 @@ const TwilightZoneDec = styled.span`
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  // font-family: 'Vitrocore';
   font-size: 24px;
   font-weight: 500;
 `;
@@ -856,6 +862,7 @@ const AbyssalZoneTitle = styled.span`
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  font-family: 'WarhavenB';
   font-size: 48px;
   font-weight: 700;
   text-transform: uppercase;
@@ -890,6 +897,7 @@ const HadalZoneTitle = styled.span`
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  font-family: 'WarhavenB';
   font-size: 48px;
   font-weight: 700;
   text-transform: uppercase;

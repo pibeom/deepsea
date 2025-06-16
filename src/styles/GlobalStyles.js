@@ -9,6 +9,9 @@ import Pretendard600 from '../assets/fonts/Pretendard-SemiBold.ttf';
 import Pretendard700 from '../assets/fonts/Pretendard-Bold.ttf';
 import Pretendard800 from '../assets/fonts/Pretendard-ExtraBold.ttf';
 import Pretendard900 from '../assets/fonts/Pretendard-Black.ttf';
+import WarhavenB from '../assets/fonts/NEXON_Warhaven/NEXON_Warhaven_Bold.ttf';
+import WarhavenR from '../assets/fonts/NEXON_Warhaven/NEXON_Warhaven_Regular.ttf';
+import Vitrocore from '../assets/fonts/VITRO CORE TTF.ttf';
 
 const GlobalStyles = createGlobalStyle`
   /* Reset CSS */
@@ -43,7 +46,7 @@ const GlobalStyles = createGlobalStyle`
   html, body {
     height: 100%;
     line-height: 1.5;
-    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    font-family: 'Noto Sans KR', sans-serif;
     background-color: #fff;
     color: #000;
   }
@@ -115,6 +118,28 @@ const GlobalStyles = createGlobalStyle`
       font-family: 'Pretendard';
       src: url(${Pretendard900}) format('truetype');
       font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+  @font-face {
+      font-family: 'WarhavenB';
+      src: url(${WarhavenB}) format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+  @font-face {
+      font-family: 'WarhavenR';
+      src: url(${WarhavenR}) format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+  @font-face {
+      font-family: 'Vitrocore';
+      src: url(${Vitrocore}) format('truetype');
+      font-weight: 100;
       font-style: normal;
       font-display: swap;
     }

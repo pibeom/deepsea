@@ -102,6 +102,7 @@ const BarContainer = styled.div`
 
 const Label = styled.div`
   display: flex;
+  font-family: 'WarhavenB';
   font-size: 28px;
   font-weight: 700;
   text-align: center;
