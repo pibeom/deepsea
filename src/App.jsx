@@ -14,20 +14,20 @@ import { oceanItemsD } from './components/OceanItemsD';
 
 function App() {
   const oceanRef = useRef(null);
-  useEffect(() => {
-    const preventClick = (e) => {
-      e.preventDefault();
-    };
+  // useEffect(() => {
+  //   const preventClick = (e) => {
+  //     e.preventDefault();
+  //   };
 
-    // 좌클릭 (mousedown)과 우클릭 (contextmenu) 막기
-    document.addEventListener('mousedown', preventClick);
-    document.addEventListener('contextmenu', preventClick);
+  //   // 좌클릭 (mousedown)과 우클릭 (contextmenu) 막기
+  //   document.addEventListener('mousedown', preventClick);
+  //   document.addEventListener('contextmenu', preventClick);
 
-    return () => {
-      document.removeEventListener('mousedown', preventClick);
-      document.removeEventListener('contextmenu', preventClick);
-    };
-  }, []);
+  //   return () => {
+  //     document.removeEventListener('mousedown', preventClick);
+  //     document.removeEventListener('contextmenu', preventClick);
+  //   };
+  // }, []);
   return (
     <SeaContainer
       id="scroll-container"
