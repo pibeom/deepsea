@@ -86,7 +86,7 @@ const BarContainer = styled.div`
   display: flex;
   flex-direction: row;
   justify-content: center;
-  bottom: 18%;
+  bottom: 25%;
   width: 100%;
   gap: 10px;
   text-align: center;
