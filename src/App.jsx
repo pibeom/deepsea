@@ -1,11 +1,12 @@
 import { useRef, useEffect } from 'react';
 // import viteLogo from '/vite.svg';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import WaveCanvas from './components/WaveCanvas';
 import AnimalImage from './components/AnimalImage';
 import BubblesLayer from './components/BubblesLayer';
 import DepthLineBar from './components/DepthLineBar';
 import OceanBottomtop from './images/ocean-bottom-top.svg';
+import Trieste from './images/trieste.png';
 
 import { oceanItems } from './components/OceanItems';
 import { oceanItemsB } from './components/OceanItemsB';
@@ -274,11 +275,17 @@ function App() {
               1960년 1월 23일, 달 착륙이 있기 약 9년 전,인간은 전에 한번도
               가보지 못한 곳으로 여행을 떠났습니다.
             </HadalZoneDecL> */}
+            <TriesteImg src={Trieste} alt={'잠수정 이미지'} />
           </OceanS>
           <DepthLineBar scrollRef={oceanRef} />
         </OceanWrapper>
         <OceanBottomImg src={OceanBottomtop} alt={'바다바닥 이미지'} />
-        <OceanBottom />
+        <OceanBottom>
+          <BottomTitle>심해 해양생물</BottomTitle>
+          <Copyright>
+            자료 인용: Neal Agarwal - The Deep Sea(Neal.fun)
+          </Copyright>
+        </OceanBottom>
       </OceanContainer>
     </SeaContainer>
   );
@@ -397,13 +404,55 @@ const OceanBottomImg = styled.img`
   z-index: 999;
 `;
 
+const SubFloat = keyframes`
+  0% {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-53%) rotate(2deg);
+  }  
+  100% {
+    transform: translateY(-50%) rotate(0deg);
+  }
+`;
+
+const TriesteImg = styled.img`
+  grid-column: 1 / span 8;
+  grid-row: 143;
+  max-width: 400px;
+  position: sticky;
+  top: 40%;
+  transform: translateY(-50%);
+  animation: ${SubFloat} 6s ease-in-out infinite;
+`;
+
 const OceanBottom = styled.div`
   background: linear-gradient(180deg, #ede5ce, #b5ad9a);
   width: 100%;
-  height: 500px;
+  height: 1100px;
   position: relative;
   // top: -3px;/
   z-index: 999;
+`;
+
+const BottomTitle = styled.h2`
+  color: #2c2c54;
+  font-size: 76px;
+  font-weight: 700;
+  text-align: center;
+  font-family: 'WarhavenB';
+  padding-top: 300px;
+`;
+
+const Copyright = styled.p`
+  color: #4d4d80;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  padding-top: 30px;
+  margin: 0 auto;
+  // left: 50%;
+  // transform: translateX(-50%);
 `;
 
 const GridItem = styled.div`
