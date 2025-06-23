@@ -1,11 +1,14 @@
 import React from 'react';
 import styled from 'styled-components';
 
-function AnlmalImage({ src, name, alt }) {
+function AnlmalImage({ src, name, scname, alt }) {
   return (
     <ImageWrapper>
       <AnimalImage src={src} alt={alt} />
-      <AnimalName>{name}</AnimalName>
+      <AnimalNameWrapper>
+        <AnimalName>{name}</AnimalName>
+        <ScientificName>{scname}</ScientificName>
+      </AnimalNameWrapper>
     </ImageWrapper>
   );
 }
@@ -29,13 +32,33 @@ const AnimalImage = styled.img`
   object-fit: contain;
 `;
 
-const AnimalName = styled.p`
-  width: 100vw;
+const AnimalNameWrapper = styled.div`
+  width: 40vw;
   position: absolute;
+  display: flex;
+  flex-direction: row;
   bottom: -30px;
+  justify-content: center;
+  gap: 4px;
+  // font-size: 16px;
+  // font-weight: 300;
+  // text-align: center;
+  // color: #f7f1e3;
+`;
+
+const AnimalName = styled.p`
   font-size: 16px;
   font-weight: 300;
   text-align: center;
   color: #f7f1e3;
   text-transform: uppercase;
+`;
+
+const ScientificName = styled.p`
+  font-style: italic;
+  font-family: NotoSansItalic;
+  font-size: 16px;
+  font-weight: 300;
+  text-align: center;
+  color: #f7f1e3;
 `;
