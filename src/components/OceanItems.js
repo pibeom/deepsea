@@ -1,32 +1,32 @@
-import AtlanticSalmon from '../images/atlantic-salmon.png';
+import SalmoSalar from '../images/atlantic-salmon.png';
 import Manatee from '../images/manatee.png';
-import StripedBass from '../images/striped-bass.png';
-import StaghornCoral from '../images/staghorn-coral.png';
-import EuropeanPilchard from '../images/european-pilchard.png';
-import PolarBear from '../images/polar-bear.png';
-import Barramundi from '../images/barramundi.png';
+import PagrusMajor from '../images/striped-bass.png';
+import DendronephthyaPutteri from '../images/staghorn-coral.png';
+import SardinaPilchardus from '../images/european-pilchard.png';
+import UrsusMaritimus from '../images/polar-bear.png';
+import LateolabraxJaponicus from '../images/barramundi.png';
 import ClownFish from '../images/clown-fish.png';
-import VelvetCrab from '../images/velvet-crab.png';
+import FenneropenaeusChinensis from '../images/velvet-crab.png';
 import BlueTang from '../images/blue-tang.png';
-import AtlanticCod from '../images/atlantic-cod.png';
-import LeafySeaDragon from '../images/leafy-sea-dragon.png';
-import SpinyDogfish from '../images/spiny-dogfish.png';
-import MahiMahi from '../images/mahi-mahi.png';
-import Flounder from '../images/flounder.png';
-import SpottedBass from '../images/spotted-bass.png';
-import BelugaWhale from '../images/beluga-whale.png';
-import Barnacle from '../images/barnacle.png';
+import ScomberomorusNiphonius from '../images/atlantic-cod.png';
+import PhycodurusEques from '../images/leafy-sea-dragon.png';
+import SqualusMitsukurii from '../images/spiny-dogfish.png';
+import CoryphaenaHippurus from '../images/mahi-mahi.png';
+import LateolabraxMaculatus from '../images/flounder.png';
+import ParalichthysOlivaceus from '../images/spotted-bass.png';
+import DelphinapterusLeucas from '../images/beluga-whale.png';
+import Balanidae from '../images/barnacle.png';
 import BlueFish from '../images/blue-fish.png';
-import GreatBarracuda from '../images/great-barracuda.png';
-import KillerWhale from '../images/killer-whale.png';
-import QueenSnapper from '../images/queen-snapper.png';
-import PelagicStingray from '../images/pelagic-stingray.png';
-import SeaLion from '../images/sea-lion.png';
+import SphyraenaBarracuda from '../images/great-barracuda.png';
+import OrcinusOrca from '../images/killer-whale.png';
+import OkamejeiKenojei from '../images/queen-snapper.png';
+import EptatretusBurgeri from '../images/pelagic-stingray.png';
+import Otariinae from '../images/sea-lion.png';
 import Leptoseris from '../images/leptoseris.png';
 import BullShark from '../images/bull-shark.png';
 import BlackDrum from '../images/black-drum.png';
-import GreenSeaTurtle from '../images/green-sea-turtle.png';
-import AtlanticMackerel from '../images/atlantic-mackerel.png';
+import CheloniaMydas from '../images/green-sea-turtle.png';
+import ScomberScombrus from '../images/atlantic-mackerel.png';
 import Dentex from '../images/dentex.png';
 import ThickBilledMurre from '../images/thick-billed-murre.png';
 import Haddock from '../images/haddock.png';
@@ -99,8 +99,9 @@ import ZombieWorm from '../images/zombie-worm.png';
 
 export const oceanItems = [
   {
-    src: AtlanticSalmon,
-    name: '대서양 연어',
+    src: SalmoSalar,
+    name: '대서양 연어 Salmo Salar',
+    scname: '',
     alt: '대서양 연어 이미지',
     colStart: 1,
     rowStart: 1,
@@ -109,34 +110,35 @@ export const oceanItems = [
   },
   {
     src: Manatee,
-    name: '바다소',
-    alt: '바다소 이미지',
+    name: '매너티 Manatee',
+    scname: 'Trichechus',
+    alt: '매너티 이미지',
     colStart: 5,
     rowStart: 1,
     colSpan: 2,
     rowSpan: 2,
   },
   {
-    src: StripedBass,
-    name: '줄무늬 농어',
-    alt: '줄무늬 농어 이미지',
+    src: PagrusMajor,
+    name: '참돔 Pagrus major',
+    alt: '참돔 이미지',
     colStart: 3,
     rowStart: 4,
     colSpan: 2,
     rowSpan: 1,
   },
   {
-    src: StaghornCoral,
-    name: '사슴뿔산호',
-    alt: '사슴뿔산호 이미지',
+    src: DendronephthyaPutteri,
+    name: '자색수지맨드라미 Dendronephthya putteri',
+    alt: '자색수지맨드라미 이미지',
     colStart: 7,
     rowStart: 4,
     colSpan: 2,
     rowSpan: 2,
   },
   {
-    src: EuropeanPilchard,
-    name: '유럽 정어리',
+    src: SardinaPilchardus,
+    name: '유럽 정어리 Sardina pilchardus',
     alt: '유럽 정어리 이미지',
     colStart: 1,
     rowStart: 9,
@@ -144,8 +146,8 @@ export const oceanItems = [
     rowSpan: 1,
   },
   {
-    src: PolarBear,
-    name: '북극곰',
+    src: UrsusMaritimus,
+    name: '북극곰 Ursus maritimus',
     alt: '북극곰 이미지',
     colStart: 4,
     rowStart: 8,
@@ -153,9 +155,9 @@ export const oceanItems = [
     rowSpan: 3,
   },
   {
-    src: Barramundi,
-    name: '큰입선농어',
-    alt: '큰입선농어 이미지',
+    src: LateolabraxJaponicus,
+    name: '농어 Lateolabrax japonicus',
+    alt: '농어 이미지',
     colStart: 3,
     rowStart: 12,
     colSpan: 2,
@@ -163,17 +165,18 @@ export const oceanItems = [
   },
   {
     src: ClownFish,
-    name: '광대물고기',
-    alt: '광대물고기 이미지',
+    name: '클라운피쉬 Clownfish',
+    scname: 'Amphiprioninae',
+    alt: '클라운피쉬 이미지',
     colStart: 7,
     rowStart: 12,
     colSpan: 2,
     rowSpan: 1,
   },
   {
-    src: VelvetCrab,
-    name: '벨벳 게',
-    alt: '벨벳 게 이미지',
+    src: FenneropenaeusChinensis,
+    name: '대하 Fenneropenaeus chinensis',
+    alt: '대하 이미지',
     colStart: 1,
     rowStart: 14,
     colSpan: 2,
@@ -181,43 +184,44 @@ export const oceanItems = [
   },
   {
     src: BlueTang,
-    name: '청색양쥐돔',
-    alt: '청색양쥐돔 이미지',
+    name: '블루탱 Blue Tang',
+    scname: 'Paracanthurus hepatus',
+    alt: '블루탱 이미지',
     colStart: 5,
     rowStart: 15,
     colSpan: 2,
     rowSpan: 1,
   },
   {
-    src: AtlanticCod,
-    name: '대서양 대구',
-    alt: '대서양 대구 이미지',
+    src: ScomberomorusNiphonius,
+    name: '삼치 Scomberomorus niphonius',
+    alt: '삼치 이미지',
     colStart: 3,
     rowStart: 17,
     colSpan: 2,
     rowSpan: 1,
   },
   {
-    src: LeafySeaDragon,
-    name: '잎해룡',
-    alt: '잎해룡 이미지',
+    src: PhycodurusEques,
+    name: '나뭇잎해룡 Phycodurus eques',
+    alt: '나뭇잎해룡 이미지',
     colStart: 7,
     rowStart: 18,
     colSpan: 2,
     rowSpan: 2,
   },
   {
-    src: SpinyDogfish,
-    name: '가시상어',
-    alt: '가시상어 이미지',
+    src: SqualusMitsukurii,
+    name: '돔발상어 Squalus mitsukurii',
+    alt: '돔발상어 이미지',
     colStart: 1,
     rowStart: 19,
     colSpan: 2,
     rowSpan: 2,
   },
   {
-    src: MahiMahi,
-    name: '만새기',
+    src: CoryphaenaHippurus,
+    name: '만새기 Coryphaena hippurus',
     alt: '만새기 이미지',
     colStart: 4,
     rowStart: 21,
@@ -225,35 +229,35 @@ export const oceanItems = [
     rowSpan: 2,
   },
   {
-    src: Flounder,
-    name: '가자미',
-    alt: '가자미 이미지',
+    src: LateolabraxMaculatus,
+    name: '점농어 Lateolabrax maculatus',
+    alt: '점농어 이미지',
     colStart: 1,
     rowStart: 24,
     colSpan: 2,
     rowSpan: 2,
   },
   {
-    src: SpottedBass,
-    name: '얼룩농어',
-    alt: '얼룩농어 이미지',
+    src: ParalichthysOlivaceus,
+    name: '넙치 Paralichthys olivaceus',
+    alt: '넙치 이미지',
     colStart: 7,
     rowStart: 24,
     colSpan: 2,
     rowSpan: 1,
   },
   {
-    src: BelugaWhale,
-    name: '벨루가 고래',
-    alt: '벨루가 고래 이미지',
+    src: DelphinapterusLeucas,
+    name: '흰돌고래 Delphinapterus leucas',
+    alt: '흰돌고래 이미지',
     colStart: 2,
     rowStart: 26,
     colSpan: 6,
     rowSpan: 2,
   },
   {
-    src: Barnacle,
-    name: '따개비',
+    src: Balanidae,
+    name: '따개비 Balanidae',
     alt: '따개비 이미지',
     colStart: 6,
     rowStart: 27,
@@ -262,7 +266,8 @@ export const oceanItems = [
   },
   {
     src: BlueFish,
-    name: '블루피시',
+    name: '블루피시 Blue Fish',
+    scname: 'Pomatomus saltatrix',
     alt: '블루피시 이미지',
     colStart: 1,
     rowStart: 30,
@@ -270,8 +275,8 @@ export const oceanItems = [
     rowSpan: 1,
   },
   {
-    src: GreatBarracuda,
-    name: '큰꼬치고기',
+    src: SphyraenaBarracuda,
+    name: '큰꼬치고기 Sphyraena barracuda',
     alt: '큰꼬치고기 이미지',
     colStart: 6,
     rowStart: 32,
@@ -279,8 +284,8 @@ export const oceanItems = [
     rowSpan: 1,
   },
   {
-    src: KillerWhale,
-    name: '범고래',
+    src: OrcinusOrca,
+    name: '범고래 Orcinus orca',
     alt: '범고래 이미지',
     colStart: 1,
     rowStart: 33,
@@ -288,26 +293,26 @@ export const oceanItems = [
     rowSpan: 5,
   },
   {
-    src: QueenSnapper,
-    name: '퀸스내퍼',
-    alt: '퀸스내퍼 이미지',
+    src: OkamejeiKenojei,
+    name: '홍어 Okamejei kenojei',
+    alt: '홍어 이미지',
     colStart: 1,
     rowStart: 41,
     colSpan: 2,
     rowSpan: 1,
   },
   {
-    src: PelagicStingray,
-    name: '원양 가오리',
-    alt: '원양 가오리 이미지',
+    src: EptatretusBurgeri,
+    name: '먹장어 Eptatretus burgeri',
+    alt: '먹장어 이미지',
     colStart: 5,
     rowStart: 41,
     colSpan: 3,
     rowSpan: 2,
   },
   {
-    src: SeaLion,
-    name: '강치',
+    src: Otariinae,
+    name: '바다사자 Otariinae',
     alt: '강치 이미지',
     colStart: 2,
     rowStart: 45,
@@ -316,7 +321,7 @@ export const oceanItems = [
   },
   {
     src: Leptoseris,
-    name: '렙토세리스',
+    name: '판열돌산호속 Leptoseris',
     alt: '렙토세리스 이미지',
     colStart: 7,
     rowStart: 46,
@@ -325,7 +330,8 @@ export const oceanItems = [
   },
   {
     src: BullShark,
-    name: '황소상어',
+    name: '황소상어 Bull Shark',
+    scname: 'Carcharhinus leucas',
     alt: '황소상어 이미지',
     colStart: 4,
     rowStart: 50,
@@ -334,26 +340,27 @@ export const oceanItems = [
   },
   {
     src: BlackDrum,
-    name: '흑돔',
-    alt: '흑돔 이미지',
+    name: '블랙드럼 Black Drum',
+    scname: 'Pogonias cromis',
+    alt: '블랙드럼 이미지',
     colStart: 1,
     rowStart: 55,
     colSpan: 2,
     rowSpan: 1,
   },
   {
-    src: GreenSeaTurtle,
-    name: '초록 바다거북',
-    alt: '초록 바다거북 이미지',
+    src: CheloniaMydas,
+    name: '바다거북 Chelonia mydas',
+    alt: '바다거북 이미지',
     colStart: 3,
     rowStart: 57,
     colSpan: 3,
     rowSpan: 2,
   },
   {
-    src: AtlanticMackerel,
-    name: '대서양 고등어',
-    alt: '대서양 고등어 이미지',
+    src: ScomberScombrus,
+    name: '대서양고등어 Scomber scombrus',
+    alt: '대서양고등어 이미지',
     colStart: 2,
     rowStart: 61,
     colSpan: 2,
@@ -361,7 +368,7 @@ export const oceanItems = [
   },
   {
     src: Dentex,
-    name: '덴텍스',
+    name: '덴텍스 Dentex',
     alt: '덴텍스 이미지',
     colStart: 6,
     rowStart: 62,
