@@ -55,7 +55,12 @@ function App() {
                 colSpan={item.colSpan}
                 rowSpan={item.rowSpan}
               >
-                <AnimalImage src={item.src} name={item.name} alt={item.alt} />
+                <AnimalImage
+                  src={item.src}
+                  name={item.name}
+                  scname={item.scname}
+                  alt={item.alt}
+                />
               </GridItem>
             ))}
             <TwilightZoneTitle>중층</TwilightZoneTitle>
