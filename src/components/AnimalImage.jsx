@@ -36,10 +36,10 @@ const AnimalNameWrapper = styled.div`
   width: 40vw;
   position: absolute;
   display: flex;
-  flex-direction: row;
-  bottom: -30px;
+  flex-direction: column;
+  bottom: -55px;
   justify-content: center;
-  gap: 4px;
+  // gap: 4px;
   // font-size: 16px;
   // font-weight: 300;
   // text-align: center;
@@ -51,7 +51,7 @@ const AnimalName = styled.p`
   font-weight: 300;
   text-align: center;
   color: #f7f1e3;
-  text-transform: uppercase;
+  // text-transform: uppercase;
 `;
 
 const ScientificName = styled.p`

@@ -100,8 +100,8 @@ import ZombieWorm from '../images/zombie-worm.png';
 export const oceanItems = [
   {
     src: SalmoSalar,
-    name: '대서양 연어 Salmo Salar',
-    scname: '',
+    name: '대서양 연어',
+    scname: 'Salmo Salar',
     alt: '대서양 연어 이미지',
     colStart: 1,
     rowStart: 1,
@@ -120,7 +120,8 @@ export const oceanItems = [
   },
   {
     src: PagrusMajor,
-    name: '참돔 Pagrus major',
+    name: '참돔',
+    scname: 'Pagrus major',
     alt: '참돔 이미지',
     colStart: 3,
     rowStart: 4,
@@ -129,7 +130,8 @@ export const oceanItems = [
   },
   {
     src: DendronephthyaPutteri,
-    name: '자색수지맨드라미 Dendronephthya putteri',
+    name: '자색수지맨드라미',
+    scname: 'Dendronephthya putteri',
     alt: '자색수지맨드라미 이미지',
     colStart: 7,
     rowStart: 4,
@@ -138,7 +140,8 @@ export const oceanItems = [
   },
   {
     src: SardinaPilchardus,
-    name: '유럽 정어리 Sardina pilchardus',
+    name: '유럽 정어리',
+    scname: 'Sardina pilchardus',
     alt: '유럽 정어리 이미지',
     colStart: 1,
     rowStart: 9,
@@ -147,7 +150,8 @@ export const oceanItems = [
   },
   {
     src: UrsusMaritimus,
-    name: '북극곰 Ursus maritimus',
+    name: '북극곰',
+    scname: 'Ursus maritimus',
     alt: '북극곰 이미지',
     colStart: 4,
     rowStart: 8,
@@ -156,7 +160,8 @@ export const oceanItems = [
   },
   {
     src: LateolabraxJaponicus,
-    name: '농어 Lateolabrax japonicus',
+    name: '농어',
+    scname: 'Lateolabrax japonicus',
     alt: '농어 이미지',
     colStart: 3,
     rowStart: 12,
@@ -175,7 +180,8 @@ export const oceanItems = [
   },
   {
     src: FenneropenaeusChinensis,
-    name: '대하 Fenneropenaeus chinensis',
+    name: '대하',
+    scname: 'Fenneropenaeus chinensis',
     alt: '대하 이미지',
     colStart: 1,
     rowStart: 14,
@@ -194,7 +200,8 @@ export const oceanItems = [
   },
   {
     src: ScomberomorusNiphonius,
-    name: '삼치 Scomberomorus niphonius',
+    name: '삼치',
+    scname: 'Scomberomorus niphonius',
     alt: '삼치 이미지',
     colStart: 3,
     rowStart: 17,
@@ -203,7 +210,8 @@ export const oceanItems = [
   },
   {
     src: PhycodurusEques,
-    name: '나뭇잎해룡 Phycodurus eques',
+    name: '나뭇잎해룡',
+    scname: 'Phycodurus eques',
     alt: '나뭇잎해룡 이미지',
     colStart: 7,
     rowStart: 18,
@@ -212,7 +220,8 @@ export const oceanItems = [
   },
   {
     src: SqualusMitsukurii,
-    name: '돔발상어 Squalus mitsukurii',
+    name: '돔발상어',
+    scname: 'Squalus mitsukurii',
     alt: '돔발상어 이미지',
     colStart: 1,
     rowStart: 19,
@@ -221,7 +230,8 @@ export const oceanItems = [
   },
   {
     src: CoryphaenaHippurus,
-    name: '만새기 Coryphaena hippurus',
+    name: '만새기',
+    scname: 'Coryphaena hippurus',
     alt: '만새기 이미지',
     colStart: 4,
     rowStart: 21,
@@ -230,7 +240,8 @@ export const oceanItems = [
   },
   {
     src: LateolabraxMaculatus,
-    name: '점농어 Lateolabrax maculatus',
+    name: '점농어',
+    scname: 'Lateolabrax maculatus',
     alt: '점농어 이미지',
     colStart: 1,
     rowStart: 24,
@@ -239,7 +250,8 @@ export const oceanItems = [
   },
   {
     src: ParalichthysOlivaceus,
-    name: '넙치 Paralichthys olivaceus',
+    name: '넙치',
+    scname: 'Paralichthys olivaceus',
     alt: '넙치 이미지',
     colStart: 7,
     rowStart: 24,
@@ -248,7 +260,8 @@ export const oceanItems = [
   },
   {
     src: DelphinapterusLeucas,
-    name: '흰돌고래 Delphinapterus leucas',
+    name: '흰돌고래',
+    scname: 'Delphinapterus leucas',
     alt: '흰돌고래 이미지',
     colStart: 2,
     rowStart: 26,
@@ -257,7 +270,8 @@ export const oceanItems = [
   },
   {
     src: Balanidae,
-    name: '따개비 Balanidae',
+    name: '따개비',
+    scname: 'Balanidae',
     alt: '따개비 이미지',
     colStart: 6,
     rowStart: 27,
@@ -276,7 +290,8 @@ export const oceanItems = [
   },
   {
     src: SphyraenaBarracuda,
-    name: '큰꼬치고기 Sphyraena barracuda',
+    name: '큰꼬치고기',
+    scname: 'Sphyraena barracuda',
     alt: '큰꼬치고기 이미지',
     colStart: 6,
     rowStart: 32,
@@ -285,7 +300,8 @@ export const oceanItems = [
   },
   {
     src: OrcinusOrca,
-    name: '범고래 Orcinus orca',
+    name: '범고래',
+    scname: 'Orcinus orca',
     alt: '범고래 이미지',
     colStart: 1,
     rowStart: 33,
@@ -294,7 +310,8 @@ export const oceanItems = [
   },
   {
     src: OkamejeiKenojei,
-    name: '홍어 Okamejei kenojei',
+    name: '홍어',
+    scname: 'Okamejei kenojei',
     alt: '홍어 이미지',
     colStart: 1,
     rowStart: 41,
@@ -303,7 +320,8 @@ export const oceanItems = [
   },
   {
     src: EptatretusBurgeri,
-    name: '먹장어 Eptatretus burgeri',
+    name: '먹장어',
+    scname: 'Eptatretus burgeri',
     alt: '먹장어 이미지',
     colStart: 5,
     rowStart: 41,
@@ -312,7 +330,8 @@ export const oceanItems = [
   },
   {
     src: Otariinae,
-    name: '바다사자 Otariinae',
+    name: '바다사자',
+    scname: 'Otariinae',
     alt: '강치 이미지',
     colStart: 2,
     rowStart: 45,
@@ -321,7 +340,8 @@ export const oceanItems = [
   },
   {
     src: Leptoseris,
-    name: '판열돌산호속 Leptoseris',
+    name: '판열돌산호속',
+    scname: 'Leptoseris',
     alt: '렙토세리스 이미지',
     colStart: 7,
     rowStart: 46,
@@ -350,7 +370,8 @@ export const oceanItems = [
   },
   {
     src: CheloniaMydas,
-    name: '바다거북 Chelonia mydas',
+    name: '바다거북',
+    scname: 'Chelonia mydas',
     alt: '바다거북 이미지',
     colStart: 3,
     rowStart: 57,
@@ -359,7 +380,8 @@ export const oceanItems = [
   },
   {
     src: ScomberScombrus,
-    name: '대서양고등어 Scomber scombrus',
+    name: '대서양고등어',
+    scname: 'Scomber scombrus',
     alt: '대서양고등어 이미지',
     colStart: 2,
     rowStart: 61,
@@ -368,7 +390,8 @@ export const oceanItems = [
   },
   {
     src: Dentex,
-    name: '덴텍스 Dentex',
+    name: '덴텍스',
+    scname: 'Dentex',
     alt: '덴텍스 이미지',
     colStart: 6,
     rowStart: 62,
