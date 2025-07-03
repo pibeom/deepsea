@@ -24,8 +24,9 @@ import AbyssalSpiderfish from '../images/abyssal-spiderfish.png';
 export const oceanItemsB = [
   {
     src: Cuvier,
-    name: '퀴비에부리고래',
-    alt: '퀴비에부리고래 이미지',
+    name: '민부리고래(다이빙 지점)',
+    scname: 'Ziphius cavirostris',
+    alt: '민부리고래 이미지',
     colStart: 3,
     rowStart: 1,
     colSpan: 4,
@@ -33,8 +34,9 @@ export const oceanItemsB = [
   },
   {
     src: GlassSponge,
-    name: '유리 스펀지',
-    alt: '유리 스펀지 이미지',
+    name: '육방해면류',
+    scname: 'Hexactinellida',
+    alt: '육방해면류 이미지',
     colStart: 2,
     rowStart: 11,
     colSpan: 1,
@@ -42,8 +44,9 @@ export const oceanItemsB = [
   },
   {
     src: GulperEel,
-    name: '굴퍼 장어',
-    alt: '굴퍼 장어 이미지',
+    name: '펠리칸장어',
+    scname: 'Eurypharynx pelecanoides',
+    alt: '펠리칸장어 이미지',
     colStart: 5,
     rowStart: 21,
     colSpan: 2,
@@ -51,8 +54,9 @@ export const oceanItemsB = [
   },
   {
     src: CosmicJellyfish,
-    name: '우주 해파리',
-    alt: '우주 해파리 이미지',
+    name: '코스믹해파리',
+    scname: 'Cosmic Jellyfish',
+    alt: '코스믹해파리 이미지',
     colStart: 4,
     rowStart: 34,
     colSpan: 2,
