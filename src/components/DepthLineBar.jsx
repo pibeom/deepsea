@@ -43,32 +43,84 @@ function getCurrentStage(depth) {
 
 function DepthLineBar() {
   const [depth, setDepth] = useState(0);
+  const [isSticky, setIsSticky] = useState(false);
+  const fixedStartScrollTop = useRef(null);
 
   useEffect(() => {
     const scrollContainer = document.getElementById('scroll-container');
+    const bar = document.getElementById('depth-line-bar');
+    const oceanBottom = document.getElementById('ocean-bottom-img');
+
+    if (!scrollContainer || !bar || !oceanBottom) return;
 
     const handleScroll = () => {
       const scrollTop = scrollContainer.scrollTop;
-      const maxScroll =
-        scrollContainer.scrollHeight - scrollContainer.clientHeight;
-      const scrollRatio = scrollTop / maxScroll;
-      const maxDepth = 11034;
-      const currentDepth = Math.round(scrollRatio * maxDepth);
-      setDepth(currentDepth);
+
+      const barRect = bar.getBoundingClientRect();
+      const oceanBottomRect = oceanBottom.getBoundingClientRect();
+
+      const barBottom = barRect.bottom;
+      const oceanBottomTop = oceanBottomRect.top;
+
+      // sticky 상태 진입 기준: 화면 하단 25%
+      const triggerLine = window.innerHeight * 0.75;
+
+      if (barBottom <= triggerLine) {
+        if (!isSticky) {
+          setIsSticky(true);
+          fixedStartScrollTop.current = scrollTop;
+        }
+
+        // 전체 스크롤 범위 기준으로 비율 계산
+        const maxDepth = 11034;
+
+        // 계산 대상: sticky 시작부터 oceanBottom까지의 거리
+        const barToBottomY =
+          oceanBottom.getBoundingClientRect().top +
+          scrollTop -
+          bar.offsetHeight / 2;
+
+        const scrollFromStickyStart = scrollTop - fixedStartScrollTop.current;
+
+        const maxScrollableDistance =
+          barToBottomY - fixedStartScrollTop.current;
+
+        const ratio = scrollFromStickyStart / maxScrollableDistance;
+        const measuredMaxDepth = 10955;
+        const trueMaxDepth = 11034;
+        const correctionRatio = trueMaxDepth / measuredMaxDepth;
+
+        const currentDepth = Math.min(
+          Math.round(ratio * maxDepth * correctionRatio),
+          trueMaxDepth,
+        );
+
+        setDepth(currentDepth >= 0 ? currentDepth : 0);
+      } else {
+        if (isSticky) {
+          setIsSticky(false);
+          fixedStartScrollTop.current = null;
+          setDepth(0);
+        }
+      }
     };
 
-    if (scrollContainer) {
-      scrollContainer.addEventListener('scroll', handleScroll);
-      handleScroll();
+    scrollContainer.addEventListener('scroll', handleScroll);
+    handleScroll();
 
-      return () => scrollContainer.removeEventListener('scroll', handleScroll);
-    }
-  }, []);
-
+    return () => {
+      scrollContainer.removeEventListener('scroll', handleScroll);
+    };
+  }, [isSticky]);
   const stage = getCurrentStage(depth);
 
   return (
-    <BarContainer style={{ opacity: depth >= 1 ? 1 : 0 }}>
+    <BarContainer
+      id="depth-line-bar"
+      style={{
+        opacity: depth >= 1 ? 1 : 0,
+      }}
+    >
       <Label style={{ color: stage.color }}>{stage.label}</Label>
       <Description>{stage.description}</Description>
       <Depth>
@@ -101,7 +153,6 @@ const BarContainer = styled.div`
 `;
 
 const Label = styled.div`
-  display: flex;
   font-family: 'WarhavenB';
   font-size: 28px;
   font-weight: 700;
@@ -109,7 +160,6 @@ const Label = styled.div`
 `;
 
 const Description = styled.div`
-  display: flex;
   color: #ccc;
   font-size: 16px;
   margin: auto 0;
@@ -130,10 +180,7 @@ const Depth = styled.div`
 `;
 
 const DepthTitle = styled.div`
-  display: flex;
   justify-content: flex-start;
 `;
 
-const DepthValue = styled.div`
-  display: flex;
-`;
+const DepthValue = styled.div``;

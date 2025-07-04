@@ -14,7 +14,7 @@ import { oceanItemsC } from './components/OceanItemsC';
 import { oceanItemsD } from './components/OceanItemsD';
 
 function App() {
-  const oceanRef = useRef(null);
+  const scrollRef = useRef(null);
   // useEffect(() => {
   //   const preventClick = (e) => {
   //     e.preventDefault();
@@ -48,7 +48,7 @@ function App() {
           <SurfaceZoneEngTitle>Sunlight Zone</SurfaceZoneEngTitle>
         </TitleContainer>
         <OceanContainer>
-          <OceanWrapper ref={oceanRef}>
+          <OceanWrapper ref={scrollRef}>
             <Ocean data-ocean>
               <BubblesLayer />
               {oceanItems.map((item, index) => (
@@ -329,9 +329,13 @@ function App() {
             </HadalZoneDecL> */}
               <TriesteImg src={Trieste} alt={'잠수정 이미지'} />
             </OceanS>
-            <DepthLineBar scrollRef={oceanRef} />
+            <DepthLineBar scrollRef={scrollRef} />
           </OceanWrapper>
-          <OceanBottomImg src={OceanBottomtop} alt={'바다바닥 이미지'} />
+          <OceanBottomImg
+            id="ocean-bottom-img"
+            src={OceanBottomtop}
+            alt={'바다바닥 이미지'}
+          />
           <OceanBottom>
             <BottomTitle>심해 해양생물</BottomTitle>
             <Copyright>
@@ -339,6 +343,7 @@ function App() {
             </Copyright>
           </OceanBottom>
         </OceanContainer>
+        {/* <DepthLineBar scrollRef={scrollRef} /> */}
       </SeaContainer>
     </Viewbox>
   );
