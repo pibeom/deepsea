@@ -366,7 +366,7 @@ const SeaContainer = styled.div`
     skyblue
   );
   margin-left: auto;
-  width: 100vw;
+  width: 80vw;
   height: 100vh;
   position: relative;
   z-index: 999;
@@ -866,7 +866,7 @@ const TelescopeOctopusDec = styled.span`
 `;
 const GiantIsopodDec = styled.span`
   color: white;
-  grid-column: 4 / span 5;
+  grid-column: 3 / span 4;
   grid-row: 704 / span 2;
   display: grid;
   flex-direction: column;
