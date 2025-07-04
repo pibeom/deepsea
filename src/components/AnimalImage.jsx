@@ -51,7 +51,7 @@ const AnimalName = styled.p`
   font-weight: 300;
   text-align: center;
   color: #f7f1e3;
-  // transform: scaleX(1.5);
+  transform: scaleX(1.2);
 `;
 
 const ScientificName = styled.p`
@@ -61,5 +61,5 @@ const ScientificName = styled.p`
   font-weight: 300;
   text-align: center;
   color: #f7f1e3;
-  // transform: scaleX(1.5);
+  transform: scaleX(1.2);
 `;

@@ -547,6 +547,7 @@ const EngTitle = styled.span`
   font-size: 28px;
   font-weight: 400;
   z-index: 999;
+  // transform: scaleX(1.2);
 `;
 const SurfaceZoneTitle = styled.span`
   color: #00cfff;
@@ -559,6 +560,7 @@ const SurfaceZoneTitle = styled.span`
   font-weight: 700;
   z-index: 999;
   text-transform: uppercase;
+  // transform: scaleX(1.2);
 `;
 
 const SurfaceZoneEngTitle = styled.span`
@@ -572,6 +574,7 @@ const SurfaceZoneEngTitle = styled.span`
   font-weight: 400;
   z-index: 999;
   text-transform: uppercase;
+  // transform: scaleX(1.2);
 `;
 
 const TwilightZoneTitleWraper = styled.div`
