@@ -133,7 +133,7 @@ function App() {
                 단단한 뼈가 아닌 가죽으로 덮여 있습니다.
               </LbackSeaTurtleDec>
               <TwilightZoneDec>
-                빛이 존재는 하지만 광량이 부족해 광합성이 불가능하며 발광
+                빛이 존재는 하지만 광량이 부족해 광합성이 불가능하며 <br /> 발광
                 생물들이 서식하기도 합니다.
               </TwilightZoneDec>
               <MidnightZoneDecA>
@@ -798,7 +798,7 @@ const TwilightZoneDec = styled.span`
   align-items: center;
   justify-content: center;
   // font-family: 'Vitrocore';
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 500;
   transform: scaleX(1.3);
   word-break: keep-all;
