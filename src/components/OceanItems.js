@@ -325,7 +325,7 @@ export const oceanItems = [
     alt: '먹장어 이미지',
     colStart: 6,
     rowStart: 41,
-    colSpan: 1,
+    colSpan: 2,
     rowSpan: 2,
   },
   {
