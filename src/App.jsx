@@ -730,9 +730,9 @@ const SeaAngelDec = styled.span`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.1);
+  transform: scaleX(1.3);
   word-break: keep-all;
 `;
 
@@ -798,7 +798,7 @@ const TwilightZoneDec = styled.span`
   align-items: center;
   justify-content: center;
   // font-family: 'Vitrocore';
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 500;
   transform: scaleX(1.3);
   word-break: keep-all;
