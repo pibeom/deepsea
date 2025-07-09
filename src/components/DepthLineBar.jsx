@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 
 const depthStages = [
@@ -41,10 +41,9 @@ function getCurrentStage(depth) {
   );
 }
 
-function DepthLineBar() {
-  const [depth, setDepth] = useState(0);
-  const [isSticky, setIsSticky] = useState(false);
+function DepthLineBar({ depth, setDepth }) {
   const fixedStartScrollTop = useRef(null);
+  const isSticky = useRef(false);
 
   useEffect(() => {
     const scrollContainer = document.getElementById('scroll-container');
@@ -55,33 +54,25 @@ function DepthLineBar() {
 
     const handleScroll = () => {
       const scrollTop = scrollContainer.scrollTop;
-
       const barRect = bar.getBoundingClientRect();
       const oceanBottomRect = oceanBottom.getBoundingClientRect();
 
       const barBottom = barRect.bottom;
-      const oceanBottomTop = oceanBottomRect.top;
-
-      // sticky 상태 진입 기준: 화면 하단 25%
       const triggerLine = window.innerHeight * 0.75;
 
       if (barBottom <= triggerLine) {
-        if (!isSticky) {
-          setIsSticky(true);
+        if (!isSticky.current) {
+          isSticky.current = true;
           fixedStartScrollTop.current = scrollTop;
         }
 
-        // 전체 스크롤 범위 기준으로 비율 계산
         const maxDepth = 11034;
-
-        // 계산 대상: sticky 시작부터 oceanBottom까지의 거리
         const barToBottomY =
           oceanBottom.getBoundingClientRect().top +
           scrollTop -
           bar.offsetHeight / 2;
 
         const scrollFromStickyStart = scrollTop - fixedStartScrollTop.current;
-
         const maxScrollableDistance =
           barToBottomY - fixedStartScrollTop.current;
 
@@ -97,8 +88,8 @@ function DepthLineBar() {
 
         setDepth(currentDepth >= 0 ? currentDepth : 0);
       } else {
-        if (isSticky) {
-          setIsSticky(false);
+        if (isSticky.current) {
+          isSticky.current = false;
           fixedStartScrollTop.current = null;
           setDepth(0);
         }
@@ -111,7 +102,8 @@ function DepthLineBar() {
     return () => {
       scrollContainer.removeEventListener('scroll', handleScroll);
     };
-  }, [isSticky]);
+  }, [setDepth]);
+
   const stage = getCurrentStage(depth);
 
   return (

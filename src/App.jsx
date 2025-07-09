@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 // import viteLogo from '/vite.svg';
 import styled, { keyframes } from 'styled-components';
 import WaveCanvas from './components/WaveCanvas';
@@ -6,7 +6,7 @@ import AnimalImage from './components/AnimalImage';
 import BubblesLayer from './components/BubblesLayer';
 import DepthLineBar from './components/DepthLineBar';
 import OceanBottomtop from './images/ocean-bottom-top.svg';
-import Trieste from './images/trieste.png';
+import TriesteImage from './components/TriesteImage.jsx';
 
 import { oceanItems } from './components/OceanItems';
 import { oceanItemsB } from './components/OceanItemsB';
@@ -15,6 +15,7 @@ import { oceanItemsD } from './components/OceanItemsD';
 
 function App() {
   const scrollRef = useRef(null);
+  const [depth, setDepth] = useState(0);
   // useEffect(() => {
   //   const preventClick = (e) => {
   //     e.preventDefault();
@@ -29,10 +30,43 @@ function App() {
   //     document.removeEventListener('contextmenu', preventClick);
   //   };
   // }, []);
+
+  // useEffect(() => {
+  //   const container = scrollRef.current;
+  //   if (!container) return;
+
+  //   let idleTimer = null;
+
+  //   const handleIdleScrollToTop = () => {
+  //     // 최상단이 아닐 경우에만 실행
+  //     if (container.scrollTop > 0) {
+  //       container.scrollTo({ top: 0, behavior: 'smooth' });
+  //     }
+  //   };
+
+  //   const resetIdleTimer = () => {
+  //     if (idleTimer) clearTimeout(idleTimer);
+  //     idleTimer = setTimeout(handleIdleScrollToTop, 20000); // 초 후 상단 이동
+  //   };
+
+  //   // 이벤트 등록
+  //   container.addEventListener('scroll', resetIdleTimer);
+
+  //   // 최초 진입 시 타이머 시작
+  //   resetIdleTimer();
+
+  //   // 언마운트 시 정리
+  //   return () => {
+  //     container.removeEventListener('scroll', resetIdleTimer);
+  //     if (idleTimer) clearTimeout(idleTimer);
+  //   };
+  // }, []);
+
   return (
     <Viewbox>
       <SeaContainer
         id="scroll-container"
+        ref={scrollRef}
         style={{ overflowY: 'auto', height: '100vh' }}
       >
         <TitleWapper>
@@ -48,7 +82,7 @@ function App() {
           <SurfaceZoneEngTitle>Sunlight Zone</SurfaceZoneEngTitle>
         </TitleContainer>
         <OceanContainer>
-          <OceanWrapper ref={scrollRef}>
+          <OceanWrapper>
             <Ocean data-ocean>
               <BubblesLayer />
               {oceanItems.map((item, index) => (
@@ -219,27 +253,38 @@ function App() {
                 심해저평원 구역으로 산소 생성도 없어, 극한 압력과 어둠 속에서
                 특수한 생물들이 서식합니다.
               </AbyssalZoneDecA>
+              <MegamouthShark>
+                가장 크게 자라는 상어 종 중 하나로, 일부 개체는 최대 7m까지
+                성장합니다.
+              </MegamouthShark>
+              <FacelessFish>
+                무안어는 눈이 피부 아래에 묻혀있어 마치 얼굴이 없는 것처럼
+                보입니다.
+              </FacelessFish>
               <AbyssalZoneDecB>
-                이곳은 남중국해의 마닐라 해구에서 가장 깊은 지점입니다.
+                여기는 남중국해 마닐라 해구의 가장 깊은 지점입니다.
               </AbyssalZoneDecB>
               <CuvierDec>
                 민부리고래는 지구상에서 가장 깊이 잠수하는 포유류입니다.
               </CuvierDec>
               <CookieCutterSharkDec>
-                이 상어는 먹이에게서 쿠키 모양의 덩어리를 꺼냅니다.
+                쿠키커터상어는 먹잇감의 살점을 쿠키 모양으로 도려내는 독특한
+                먹이 습성을 가지고 있습니다.
               </CookieCutterSharkDec>
-              {/* <MidnightZoneDecC>이는 바다의 평균 깊이입니다.</MidnightZoneDecC>
-            <MidnightZoneDecD>
-              하지만 어떤 곳에서는 상황이 더 심각해집니다.
-            </MidnightZoneDecD> */}
-              <MidnightZoneDecE>훨씬 더 깊죠.</MidnightZoneDecE>
+              <MidnightZoneDecC>
+                여기가 바다의 평균 깊이입니다.
+              </MidnightZoneDecC>
+              <MidnightZoneDecD>
+                하지만 일부 지역은 더 깊은 곳도 있습니다.
+              </MidnightZoneDecD>
+              <MidnightZoneDecE>훨씬 더 깊은 곳</MidnightZoneDecE>
               <TitanicDec>
-                1912년 4월 14일, 타이타닉호는 3,800m 깊이의 최후의 안식처로
+                1912년 4월 14일, 타이타닉호는 깊이 3,800m의 바닷속으로
                 가라앉았습니다.
               </TitanicDec>
               <ToothfishDec>
-                파타고니아 이빨고기는 영하의 온도에서도 얼지 않도록 조직에
-                부동액 단백질을 함유하고 있습니다.
+                영하의 수온에서도 얼지 않도록 몸 속에 항동결 단백질(antifreeze
+                proteins)을 가지고 있습니다.
               </ToothfishDec>
             </Ocean>
             <Ocean data-ocean>
@@ -268,38 +313,41 @@ function App() {
                 많습니다.
               </HadalZoneDecA>
               <HadalZoneDecB>
-                하달대의 대부분은 심해 해구에 위치해 있습니다.
+                초심해층의 대부분은 깊은 바닷속 골짜기 해구에 있습니다.
               </HadalZoneDecB>
               <HadalZoneDecC>
-                심해 해구는 지구의 지각판이 만나 서로 밀어붙이는 '섭입'이라는
-                과정을 통해 형성됩니다.
+                해구는 지각 판이 만나 서로 밀어 넣는 ‘섭입(subduction)’ 과정으로
+                만들어집니다.
               </HadalZoneDecC>
-              {/* <HadalZoneDecD>심해는 외로운 곳이 될 수 있다.</HadalZoneDecD> */}
-              {/* <HadalZoneDecE>
-              이곳의 생존률은 희박합니다. 극한의 환경 때문에 생존하기가
-              어렵습니다.
-            </HadalZoneDecE> */}
-              {/* <HadalZoneDecF>하지만 여전히 불가능한 것은 아닙니다.</HadalZoneDecF> */}
+              <HadalZoneDecD>심해는 고요하고 광활한 세계입니다.</HadalZoneDecD>
+              <HadalZoneDecE>
+                극한의 환경 때문에 이곳의 생물은 드뭅니다.
+              </HadalZoneDecE>
+              <HadalZoneDecF>
+                그럼에도 살아남은 생물들은 놀라운 적응력을 지녔습니다.
+              </HadalZoneDecF>
               <HadalZoneDecG>
-                이 깊은 환경에서의 생명체에 대해서는 알려진 바가 거의 없습니다.
-                거의 모든 탐험에서 새로운 것이 발견됩니다.
+                깊고 깊은 심해는 아직 밝혀진 것이 없습니다.
               </HadalZoneDecG>
+              <HadalZoneDecG2>
+                더 내려가 미지의 영역을 탐사해보세요.
+              </HadalZoneDecG2>
               <HadalZoneDecH>
-                이곳은 인도양 자바 해구의 가장 깊은 지점 입니다.
+                여기는 인도양 자와 해구의 가장 깊은 지점입니다.
               </HadalZoneDecH>
               <HadalZoneDecI>
-                이곳은 푸에르토리코 해구의 가장 낮은 지점입니다.
+                여기는 푸에르토리코 해구의 가장 깊은 지점입니다.
               </HadalZoneDecI>
               <HadalZoneDecJ>
-                에베레스트 산의 높이를 스크롤했습니다.
+                우리는 이제 에베레스트산의 높이만큼 바닷속으로 들어왔습니다.
               </HadalZoneDecJ>
               <UssJohnstonDec>
                 1944년, ‘사무엘 B.로버츠’는 제2차 세계대전 중 침몰 한 미국 해군
                 구축함으로 현재까지 중 가장 깊은 곳에서 발견된 난파선입니다.
               </UssJohnstonDec>
               <CombJellyDec>
-                빗해파리는 5억 년 전부터 존재해 왔습니다. 해파리처럼 생겼지만,
-                가까운 친척은 아닙니다.
+                유즐동물은 5억 년 이상 지구에 살아온 고대의 생명체입니다.
+                겉모습은 해파리를 닮았지만, 다른 종에 속합니다.
               </CombJellyDec>
             </Ocean>
             <OceanS data-ocean>
@@ -319,17 +367,57 @@ function App() {
                   />
                 </GridItem>
               ))}
+              <HadalZoneDecJ2>
+                하지만 바다에는 이보다 더 깊은 곳이 있습니다.
+              </HadalZoneDecJ2>
               <HadalZoneDecK>
-                수많은 탐사선과 잠수함이 바다의 가장 깊은 곳에 도달하려다 길을
-                잃었습니다.
+                그곳의 이름은 ‘챌린저 딥’, 인류가 도전한 가장 깊은 바다입니다.
               </HadalZoneDecK>
-              {/* <HadalZoneDecL>
-              1960년 1월 23일, 달 착륙이 있기 약 9년 전,인간은 전에 한번도
-              가보지 못한 곳으로 여행을 떠났습니다.
-            </HadalZoneDecL> */}
-              <TriesteImg src={Trieste} alt={'잠수정 이미지'} />
+              <HadalZoneDecL>
+                1960년 1월 23일, 자크 피카르와 돈 월시는 잠수정 ‘트리에스테’에
+                몸을 실었습니다.
+              </HadalZoneDecL>
+              <HadalZoneDecM>
+                그들의 목표는 바닷속 가장 깊은 지점에 도달하는 것이었습니다.
+              </HadalZoneDecM>
+              <HadalZoneDecN>
+                그들은 비좁은 잠수정 안에 극한의 수압과 싸워야 했고, 창문에 금이
+                가는 위기 속에서도 임무를 완수했습니다.
+              </HadalZoneDecN>
+              <HadalZoneDecO>
+                2012년 3월 26일, 영화감독 제임스 카메론은 ‘딥씨 챌린저호’를 타고
+                챌린저 딥으로 향합니다.
+              </HadalZoneDecO>
+              <HadalZoneDecP>
+                표면에서 해저에 도착하는 데에 약 2시간 40분밖에 걸리지
+                않았습니다.
+              </HadalZoneDecP>
+              <HadalZoneDecQ>
+                딥씨 챌린저호는 10,908m에 도달하여 약 3시간 동안 마리아나 해구를
+                탐사했습니다.
+              </HadalZoneDecQ>
+              <HadalAmphipodDec>
+                수심 11,000m에 이르는 심해 극한 환경에서 알루미늄 방어막과 특수
+                효소를 이용해 생존하는 독특한 심해 갑각류입니다.
+              </HadalAmphipodDec>
+              <HadalZoneDecR>
+                2019년, 빅터 베스코보가 잠수정 ‘리미팅 팩터’로 챌린저 딥에
+                도전했습니다.
+              </HadalZoneDecR>
+              <HadalZoneDecS>
+                그는 10,934m까지 내려가 세계 최고 심해 기록을 달성했습니다.
+              </HadalZoneDecS>
+              <HadalZoneDecT>
+                심해는 여전히 빈칸이 많은 미지의 영역입니다. 그리고 인류의
+                도전은 끝나지 않았습니다.
+              </HadalZoneDecT>
+              <TriesteImage currentDepth={depth} />
             </OceanS>
-            <DepthLineBar scrollRef={scrollRef} />
+            <DepthLineBar
+              scrollRef={scrollRef}
+              depth={depth}
+              setDepth={setDepth}
+            />
           </OceanWrapper>
           <OceanBottomImg
             id="ocean-bottom-img"
@@ -343,7 +431,6 @@ function App() {
             </Copyright>
           </OceanBottom>
         </OceanContainer>
-        {/* <DepthLineBar scrollRef={scrollRef} /> */}
       </SeaContainer>
     </Viewbox>
   );
@@ -484,15 +571,16 @@ const SubFloat = keyframes`
   }
 `;
 
-const TriesteImg = styled.img`
-  grid-column: 1 / span 8;
-  grid-row: 143;
-  max-width: 400px;
-  position: sticky;
-  top: 40%;
-  transform: translateY(-50%);
-  animation: ${SubFloat} 6s ease-in-out infinite;
-`;
+// const TriesteImg = styled.img`
+//   grid-column: 1 / span 8;
+//   grid-row: 143;
+//   max-width: 400px;
+//   position: sticky;
+//   top: 40%;
+//   // bottom: 100px;
+//   transform: translateY(-50%);
+//   animation: ${SubFloat} 6s ease-in-out infinite;
+// `;
 
 const OceanBottom = styled.div`
   background: linear-gradient(180deg, #ede5ce, #b5ad9a);
@@ -510,17 +598,19 @@ const BottomTitle = styled.h2`
   text-align: center;
   font-family: 'WarhavenB';
   padding-top: 300px;
+  transform: scaleX(1.1);
 `;
 
 const Copyright = styled.p`
   color: #4d4d80;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
+  font-size: 10px;
   padding-top: 30px;
   margin: 0 auto;
   // left: 50%;
   // transform: translateX(-50%);
+  transform: scaleX(1.2);
 `;
 
 const GridItem = styled.div`
@@ -629,6 +719,7 @@ const HumanDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 
 const SeaAngelDec = styled.span`
@@ -642,6 +733,7 @@ const SeaAngelDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 
 const JSpiderCrabDec = styled.span`
@@ -668,6 +760,7 @@ const CoelacanthDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 
 const GiantOarfishDec = styled.span`
@@ -693,6 +786,7 @@ const LbackSeaTurtleDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 
 const TwilightZoneDec = styled.span`
@@ -707,6 +801,7 @@ const TwilightZoneDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 
 const MidnightZoneDecA = styled.span`
@@ -719,6 +814,7 @@ const MidnightZoneDecA = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
+  word-break: keep-all;
 `;
 
 const MidnightZoneDecB = styled.span`
@@ -743,6 +839,7 @@ const AnglerFishDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const OrangeRoughyDec = styled.span`
   color: white;
@@ -755,6 +852,7 @@ const OrangeRoughyDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 
 const BlobfishDec = styled.span`
@@ -768,6 +866,7 @@ const BlobfishDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 
 const GoblinSharkDec = styled.span`
@@ -781,6 +880,7 @@ const GoblinSharkDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const BigRedJellyfishDec = styled.span`
   color: white;
@@ -793,6 +893,7 @@ const BigRedJellyfishDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const GiantTubeWormDec = styled.span`
   color: white;
@@ -805,6 +906,7 @@ const GiantTubeWormDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const GiantTubeWormDecB = styled.span`
   color: white;
@@ -817,6 +919,7 @@ const GiantTubeWormDecB = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const GiantTubeWormDecC = styled.span`
   color: white;
@@ -829,6 +932,7 @@ const GiantTubeWormDecC = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const GiantTubeWormDecD = styled.span`
   color: white;
@@ -841,6 +945,7 @@ const GiantTubeWormDecD = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const YetiCrabDec = styled.span`
   color: white;
@@ -875,6 +980,7 @@ const NarwhalDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const TelescopeOctopusDec = styled.span`
   color: white;
@@ -887,6 +993,7 @@ const TelescopeOctopusDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const GiantIsopodDec = styled.span`
   color: white;
@@ -899,6 +1006,7 @@ const GiantIsopodDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const ColossalSquidDec = styled.span`
   color: white;
@@ -911,6 +1019,7 @@ const ColossalSquidDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const BarreleyeFishDec = styled.span`
   color: white;
@@ -934,6 +1043,7 @@ const ChimaeraDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const SquidwormDec = styled.span`
   color: white;
@@ -958,6 +1068,7 @@ const BlackSwallowerDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const ScalyFootSnailDec = styled.span`
   color: white;
@@ -970,6 +1081,7 @@ const ScalyFootSnailDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const VampireSquidDec = styled.span`
   color: white;
@@ -982,6 +1094,7 @@ const VampireSquidDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const HeadlessChickenFishDec = styled.span`
   color: white;
@@ -994,6 +1107,7 @@ const HeadlessChickenFishDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const ZombieWormDec = styled.span`
   color: white;
@@ -1006,6 +1120,7 @@ const ZombieWormDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const CuvierDec = styled.span`
   color: white;
@@ -1018,6 +1133,7 @@ const CuvierDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const CookieCutterSharkDec = styled.span`
   color: white;
@@ -1030,6 +1146,7 @@ const CookieCutterSharkDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const MidnightZoneDecC = styled.span`
   color: white;
@@ -1076,6 +1193,7 @@ const TitanicDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const ToothfishDec = styled.span`
   color: white;
@@ -1088,6 +1206,7 @@ const ToothfishDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 
 const AbyssalZoneTitleWraper = styled.div`
@@ -1101,6 +1220,7 @@ const AbyssalZoneTitleWraper = styled.div`
   justify-content: center;
   gap: 7px;
   transform: scaleX(1.2);
+  word-break: keep-all;
 `;
 
 const AbyssalZoneTitle = styled.span`
@@ -1122,6 +1242,34 @@ const AbyssalZoneDecA = styled.span`
   font-weight: 500;
   transform: scaleX(1.1);
 `;
+
+const MegamouthShark = styled.span`
+  color: white;
+  grid-column: 3 / span 4;
+  grid-row: 538 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  transform: scaleX(1.1);
+  word-break: keep-all;
+`;
+const FacelessFish = styled.span`
+  color: white;
+  grid-column: 3 / span 4;
+  grid-row: 704 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  transform: scaleX(1.1);
+  word-break: keep-all;
+`;
+
 const AbyssalZoneDecB = styled.span`
   color: white;
   grid-column: 2 / span 6;
@@ -1133,6 +1281,7 @@ const AbyssalZoneDecB = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 
 const HadalZoneTitleWraper = styled.div`
@@ -1165,6 +1314,7 @@ const HadalZoneDecA = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const HadalZoneDecB = styled.span`
   color: white;
@@ -1177,6 +1327,7 @@ const HadalZoneDecB = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const HadalZoneDecC = styled.span`
   color: white;
@@ -1189,6 +1340,7 @@ const HadalZoneDecC = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const HadalZoneDecD = styled.span`
   color: white;
@@ -1200,6 +1352,7 @@ const HadalZoneDecD = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
+  word-break: keep-all;
 `;
 const HadalZoneDecE = styled.span`
   color: white;
@@ -1211,6 +1364,7 @@ const HadalZoneDecE = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
+  word-break: keep-all;
 `;
 const HadalZoneDecF = styled.span`
   color: white;
@@ -1222,6 +1376,7 @@ const HadalZoneDecF = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
+  word-break: keep-all;
 `;
 const HadalZoneDecG = styled.span`
   color: white;
@@ -1234,6 +1389,20 @@ const HadalZoneDecG = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
+`;
+const HadalZoneDecG2 = styled.span`
+  color: white;
+  grid-column: 3 / span 4;
+  grid-row: 380 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const HadalZoneDecH = styled.span`
   color: white;
@@ -1246,6 +1415,7 @@ const HadalZoneDecH = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const HadalZoneDecI = styled.span`
   color: white;
@@ -1258,6 +1428,7 @@ const HadalZoneDecI = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const HadalZoneDecJ = styled.span`
   color: white;
@@ -1270,6 +1441,20 @@ const HadalZoneDecJ = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
+`;
+const HadalZoneDecJ2 = styled.span`
+  color: white;
+  grid-column: 2 / span 6;
+  grid-row: 38 / span 1;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const HadalZoneDecK = styled.span`
   color: white;
@@ -1282,17 +1467,115 @@ const HadalZoneDecK = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const HadalZoneDecL = styled.span`
   color: white;
-  grid-column: 3 / span 4;
-  grid-row: 108 / span 2;
+  grid-column: 2 / span 6;
+  grid-row: 104 / span 2;
   display: grid;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
+  word-break: keep-all;
+`;
+const HadalZoneDecM = styled.span`
+  color: white;
+  grid-column: 2 / span 6;
+  grid-row: 137 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  word-break: keep-all;
+`;
+const HadalZoneDecN = styled.span`
+  color: white;
+  grid-column: 2 / span 6;
+  grid-row: 203 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  word-break: keep-all;
+`;
+const HadalZoneDecO = styled.span`
+  color: white;
+  grid-column: 2 / span 6;
+  grid-row: 286 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  word-break: keep-all;
+`;
+const HadalZoneDecP = styled.span`
+  color: white;
+  grid-column: 2 / span 6;
+  grid-row: 325 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  word-break: keep-all;
+`;
+const HadalZoneDecQ = styled.span`
+  color: white;
+  grid-column: 2 / span 6;
+  grid-row: 344 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  word-break: keep-all;
+`;
+const HadalZoneDecR = styled.span`
+  color: white;
+  grid-column: 2 / span 6;
+  grid-row: 469 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  word-break: keep-all;
+`;
+const HadalZoneDecS = styled.span`
+  color: white;
+  grid-column: 2 / span 6;
+  grid-row: 535 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  word-break: keep-all;
+`;
+const HadalZoneDecT = styled.span`
+  color: white;
+  grid-column: 2 / span 6;
+  grid-row: 600 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  word-break: keep-all;
 `;
 const UssJohnstonDec = styled.span`
   color: white;
@@ -1305,6 +1588,7 @@ const UssJohnstonDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
 `;
 const CombJellyDec = styled.span`
   color: white;
@@ -1317,4 +1601,18 @@ const CombJellyDec = styled.span`
   font-size: 24px;
   font-weight: 500;
   transform: scaleX(1.1);
+  word-break: keep-all;
+`;
+const HadalAmphipodDec = styled.span`
+  color: white;
+  grid-column: 2 / span 4;
+  grid-row: 406 / span 2;
+  display: grid;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  transform: scaleX(1.1);
+  word-break: keep-all;
 `;
