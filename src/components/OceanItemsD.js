@@ -8,7 +8,7 @@ export const oceanItemsD = [
     alt: '심해 빈각류 이미지',
     colStart: 3,
     rowStart: 403,
-    colSpan: 1,
+    colSpan: 2,
     rowSpan: 1,
   },
 ];

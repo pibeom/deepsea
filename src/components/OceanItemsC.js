@@ -40,9 +40,9 @@ export const oceanItemsC = [
     name: '유즐동물',
     scname: 'ctenophore',
     alt: '유즐동물 이미지',
-    colStart: 5,
+    colStart: 4,
     rowStart: 408,
-    colSpan: 3,
+    colSpan: 4,
     rowSpan: 2,
   },
   {
