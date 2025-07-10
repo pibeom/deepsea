@@ -31,36 +31,32 @@ function App() {
   //   };
   // }, []);
 
-  // useEffect(() => {
-  //   const container = scrollRef.current;
-  //   if (!container) return;
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
 
-  //   let idleTimer = null;
+    let idleTimer = null;
 
-  //   const handleIdleScrollToTop = () => {
-  //     // 최상단이 아닐 경우에만 실행
-  //     if (container.scrollTop > 0) {
-  //       container.scrollTo({ top: 0, behavior: 'smooth' });
-  //     }
-  //   };
+    const handleIdleScrollToTop = () => {
+      if (container.scrollTop > 0) {
+        container.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
 
-  //   const resetIdleTimer = () => {
-  //     if (idleTimer) clearTimeout(idleTimer);
-  //     idleTimer = setTimeout(handleIdleScrollToTop, 20000); // 초 후 상단 이동
-  //   };
+    const resetIdleTimer = () => {
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(handleIdleScrollToTop, 15000); // 초 후 상단 이동
+    };
 
-  //   // 이벤트 등록
-  //   container.addEventListener('scroll', resetIdleTimer);
+    container.addEventListener('scroll', resetIdleTimer);
 
-  //   // 최초 진입 시 타이머 시작
-  //   resetIdleTimer();
+    resetIdleTimer();
 
-  //   // 언마운트 시 정리
-  //   return () => {
-  //     container.removeEventListener('scroll', resetIdleTimer);
-  //     if (idleTimer) clearTimeout(idleTimer);
-  //   };
-  // }, []);
+    return () => {
+      container.removeEventListener('scroll', resetIdleTimer);
+      if (idleTimer) clearTimeout(idleTimer);
+    };
+  }, []);
 
   return (
     <Viewbox>
