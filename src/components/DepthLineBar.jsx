@@ -117,7 +117,9 @@ function DepthLineBar({ depth, setDepth }) {
       <Description>{stage.description}</Description>
       <Depth>
         <DepthTitle>수심</DepthTitle>
-        <DepthValue>{depth}M</DepthValue>
+        <DepthValue>
+          {depth.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}m
+        </DepthValue>
       </Depth>
     </BarContainer>
   );
@@ -168,7 +170,7 @@ const Depth = styled.div`
   font-weight: 700;
   margin: auto 0;
   gap: 9px;
-  width: 172px;
+  width: 180px;
 `;
 
 const DepthTitle = styled.div`

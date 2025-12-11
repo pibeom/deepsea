@@ -239,7 +239,7 @@ export const oceanItems = [
     rowSpan: 2,
   },
   {
-    src: LateolabraxMaculatus,
+    src: ParalichthysOlivaceus,
     name: '점농어',
     scname: 'Lateolabrax maculatus',
     alt: '점농어 이미지',
@@ -249,7 +249,7 @@ export const oceanItems = [
     rowSpan: 2,
   },
   {
-    src: ParalichthysOlivaceus,
+    src: LateolabraxMaculatus,
     name: '넙치',
     scname: 'Paralichthys olivaceus',
     alt: '넙치 이미지',

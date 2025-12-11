@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import styled, { keyframes } from 'styled-components';
 
-const BubblesLayer = () => {
+const BubblesLayer = ({ view }) => {
   const bubbles = useMemo(() => {
     const visibleHeight = window.innerHeight;
     const extendedHeight = visibleHeight * 1.5;
@@ -26,7 +26,7 @@ const BubblesLayer = () => {
     });
   }, []);
 
-  return <BubbleWrapper>{bubbles}</BubbleWrapper>;
+  return <BubbleWrapper view={view}>{bubbles}</BubbleWrapper>;
 };
 
 export default BubblesLayer;
@@ -55,7 +55,7 @@ const BubbleWrapper = styled.div`
   top: 0;
   // left: 0;
   right: 0;
-  width: 80%;
+  width: ${(props) => props.view}%;
   height: 100vh;
   pointer-events: none;
   z-index: 10;

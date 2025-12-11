@@ -13,23 +13,25 @@ import { oceanItemsB } from './components/OceanItemsB';
 import { oceanItemsC } from './components/OceanItemsC';
 import { oceanItemsD } from './components/OceanItemsD';
 
+const textWidth = 1;
+const viewWidth = 100; // 백분률로 입력
 function App() {
   const scrollRef = useRef(null);
   const [depth, setDepth] = useState(0);
-  // useEffect(() => {
-  //   const preventClick = (e) => {
-  //     e.preventDefault();
-  //   };
+  useEffect(() => {
+    const preventClick = (e) => {
+      e.preventDefault();
+    };
 
-  //   // 좌클릭 (mousedown)과 우클릭 (contextmenu) 막기
-  //   document.addEventListener('mousedown', preventClick);
-  //   document.addEventListener('contextmenu', preventClick);
+    // 좌클릭 (mousedown)과 우클릭 (contextmenu) 막기
+    document.addEventListener('mousedown', preventClick);
+    document.addEventListener('contextmenu', preventClick);
 
-  //   return () => {
-  //     document.removeEventListener('mousedown', preventClick);
-  //     document.removeEventListener('contextmenu', preventClick);
-  //   };
-  // }, []);
+    return () => {
+      document.removeEventListener('mousedown', preventClick);
+      document.removeEventListener('contextmenu', preventClick);
+    };
+  }, []);
 
   useEffect(() => {
     const container = scrollRef.current;
@@ -80,7 +82,7 @@ function App() {
         <OceanContainer>
           <OceanWrapper>
             <Ocean data-ocean>
-              <BubblesLayer />
+              <BubblesLayer view={viewWidth} />
               {oceanItems.map((item, index) => (
                 <GridItem
                   key={index}
@@ -460,7 +462,7 @@ const SeaContainer = styled.div`
     skyblue
   );
   margin-left: auto;
-  width: 80vw;
+  width: ${viewWidth}%;
   height: 100vh;
   position: relative;
   z-index: 999;
@@ -632,11 +634,11 @@ const GridItem = styled.div`
 const TitleContainer = styled.div`
   position: absolute;
   bottom: 100px;
-  left: 30%;
+  left: 50%;
   transform: translateX(-50%);
   display: flex;
   gap: 7px;
-  transform: scaleX(1.2);
+  // transform: scaleX(1.2);
 `;
 const EngTitle = styled.span`
   // color: #00cfff;
@@ -725,7 +727,7 @@ const HumanDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 
@@ -739,7 +741,7 @@ const SeaAngelDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 
@@ -753,7 +755,7 @@ const JSpiderCrabDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
 `;
 
 const CoelacanthDec = styled.span`
@@ -766,7 +768,7 @@ const CoelacanthDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 
@@ -792,7 +794,7 @@ const LbackSeaTurtleDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 
@@ -807,7 +809,7 @@ const TwilightZoneDec = styled.span`
   // font-family: 'Vitrocore';
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 
@@ -821,7 +823,7 @@ const MidnightZoneDecA = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 
@@ -846,7 +848,7 @@ const AnglerFishDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const OrangeRoughyDec = styled.span`
@@ -859,7 +861,7 @@ const OrangeRoughyDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 
@@ -873,7 +875,7 @@ const BlobfishDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 
@@ -887,7 +889,7 @@ const GoblinSharkDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const BigRedJellyfishDec = styled.span`
@@ -900,7 +902,7 @@ const BigRedJellyfishDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const GiantTubeWormDec = styled.span`
@@ -913,7 +915,7 @@ const GiantTubeWormDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const GiantTubeWormDecB = styled.span`
@@ -926,7 +928,7 @@ const GiantTubeWormDecB = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const GiantTubeWormDecC = styled.span`
@@ -939,7 +941,7 @@ const GiantTubeWormDecC = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const GiantTubeWormDecD = styled.span`
@@ -952,7 +954,7 @@ const GiantTubeWormDecD = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const YetiCrabDec = styled.span`
@@ -987,7 +989,7 @@ const NarwhalDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const TelescopeOctopusDec = styled.span`
@@ -1000,7 +1002,7 @@ const TelescopeOctopusDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const GiantIsopodDec = styled.span`
@@ -1013,7 +1015,7 @@ const GiantIsopodDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const ColossalSquidDec = styled.span`
@@ -1026,7 +1028,7 @@ const ColossalSquidDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const BarreleyeFishDec = styled.span`
@@ -1050,7 +1052,7 @@ const ChimaeraDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const SquidwormDec = styled.span`
@@ -1063,7 +1065,7 @@ const SquidwormDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
 `;
 const BlackSwallowerDec = styled.span`
   color: white;
@@ -1075,7 +1077,7 @@ const BlackSwallowerDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const ScalyFootSnailDec = styled.span`
@@ -1088,7 +1090,7 @@ const ScalyFootSnailDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const VampireSquidDec = styled.span`
@@ -1101,7 +1103,7 @@ const VampireSquidDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HeadlessChickenFishDec = styled.span`
@@ -1114,7 +1116,7 @@ const HeadlessChickenFishDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const ZombieWormDec = styled.span`
@@ -1127,7 +1129,7 @@ const ZombieWormDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const CuvierDec = styled.span`
@@ -1140,7 +1142,7 @@ const CuvierDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const CookieCutterSharkDec = styled.span`
@@ -1153,7 +1155,7 @@ const CookieCutterSharkDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const MidnightZoneDecC = styled.span`
@@ -1165,7 +1167,7 @@ const MidnightZoneDecC = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   font-weight: 500;
 `;
 const MidnightZoneDecD = styled.span`
@@ -1177,7 +1179,7 @@ const MidnightZoneDecD = styled.span`
   align-items: center;
   justify-content: center;
   font-size: 24px;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   font-weight: 500;
 `;
 const MidnightZoneDecE = styled.span`
@@ -1190,7 +1192,7 @@ const MidnightZoneDecE = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
 `;
 const TitanicDec = styled.span`
   color: white;
@@ -1202,7 +1204,7 @@ const TitanicDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const ToothfishDec = styled.span`
@@ -1215,7 +1217,7 @@ const ToothfishDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 
@@ -1250,7 +1252,7 @@ const AbyssalZoneDecA = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
 `;
 
 const MegamouthShark = styled.span`
@@ -1263,7 +1265,7 @@ const MegamouthShark = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const FacelessFish = styled.span`
@@ -1276,7 +1278,7 @@ const FacelessFish = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 
@@ -1290,7 +1292,7 @@ const AbyssalZoneDecB = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 
@@ -1323,7 +1325,7 @@ const HadalZoneDecA = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecB = styled.span`
@@ -1336,7 +1338,7 @@ const HadalZoneDecB = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecC = styled.span`
@@ -1349,7 +1351,7 @@ const HadalZoneDecC = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecD = styled.span`
@@ -1362,7 +1364,7 @@ const HadalZoneDecD = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecE = styled.span`
@@ -1375,7 +1377,7 @@ const HadalZoneDecE = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecF = styled.span`
@@ -1388,7 +1390,7 @@ const HadalZoneDecF = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecG = styled.span`
@@ -1401,7 +1403,7 @@ const HadalZoneDecG = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecG2 = styled.span`
@@ -1414,7 +1416,7 @@ const HadalZoneDecG2 = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecH = styled.span`
@@ -1427,7 +1429,7 @@ const HadalZoneDecH = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecI = styled.span`
@@ -1440,7 +1442,7 @@ const HadalZoneDecI = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecJ = styled.span`
@@ -1453,7 +1455,7 @@ const HadalZoneDecJ = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecJ2 = styled.span`
@@ -1466,7 +1468,7 @@ const HadalZoneDecJ2 = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecK = styled.span`
@@ -1479,7 +1481,7 @@ const HadalZoneDecK = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecL = styled.span`
@@ -1492,7 +1494,7 @@ const HadalZoneDecL = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecM = styled.span`
@@ -1505,7 +1507,7 @@ const HadalZoneDecM = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecN = styled.span`
@@ -1518,7 +1520,7 @@ const HadalZoneDecN = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecO = styled.span`
@@ -1531,7 +1533,7 @@ const HadalZoneDecO = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecP = styled.span`
@@ -1544,7 +1546,7 @@ const HadalZoneDecP = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecQ = styled.span`
@@ -1557,7 +1559,7 @@ const HadalZoneDecQ = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecR = styled.span`
@@ -1570,7 +1572,7 @@ const HadalZoneDecR = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecS = styled.span`
@@ -1583,7 +1585,7 @@ const HadalZoneDecS = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalZoneDecT = styled.span`
@@ -1596,7 +1598,7 @@ const HadalZoneDecT = styled.span`
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const UssJohnstonDec = styled.span`
@@ -1609,7 +1611,7 @@ const UssJohnstonDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const CombJellyDec = styled.span`
@@ -1622,7 +1624,7 @@ const CombJellyDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
 const HadalAmphipodDec = styled.span`
@@ -1635,6 +1637,6 @@ const HadalAmphipodDec = styled.span`
   justify-content: center;
   font-size: 18px;
   font-weight: 500;
-  transform: scaleX(1.3);
+  transform: scaleX(${textWidth});
   word-break: keep-all;
 `;
